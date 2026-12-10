@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><title>Preview</title>
+<style>
+/* alchemist style=editorial-minimal trim=6x9 */
+/* Gumroad preview image, 16:9. Make page PNGs first: $A previews product-files/NAME.pdf --pages 1,5,9
+   Point the <img> tags at real rendered pages (relative paths), then:
+   $A png preview.html -o gumroad/preview-images/01-inside.png --size 1280x720 --scale 2
+   One idea per image: what is inside, a worksheet close-up, the spreadsheet, the bundle. */
+html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+.pv { box-sizing: border-box; width: 100%; height: 100%; background: var(--surface); display: grid;
+      grid-template-columns: 0.9fr 1.4fr; gap: 5vw; align-items: center; padding: 6vh 6vw; font-family: var(--body); color: var(--text); }
+.pv .eyebrow { font: 600 1.4vw var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 1.5vh; }
+.pv h2 { font-family: var(--display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking);
+         font-size: 4.2vw; line-height: 1.02; margin: 0 0 2.5vh; color: var(--primary); text-wrap: balance; }
+.pv ul { list-style: none; padding: 0; margin: 0; font-size: 1.6vw; line-height: 1.45; }
+.pv li { padding-left: 1.6em; position: relative; margin: 0.6vh 0; }
+.pv li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.6em; height: 0.6em; background: var(--accent); border-radius: 2px; }
+.pv .pages { position: relative; height: 84vh; }
+.pv .pages img { position: absolute; height: 78vh; background: #fff; border-radius: 3px;
+                 box-shadow: 0 1.2vh 3.5vh rgba(0,0,0,.16), 0 0 0 1px rgba(0,0,0,.05); }
+.pv .pages img:nth-child(1) { left: 0; top: 6vh; transform: rotate(-3deg); }
+.pv .pages img:nth-child(2) { left: 24%; top: 2vh; z-index: 2; }
+.pv .pages img:nth-child(3) { right: 0; top: 7vh; transform: rotate(3deg); }
+</style></head>
+<body>
+<div class="pv">
+  <div>
+    <p class="eyebrow">What is inside</p>
+    <h2>Twelve chapters, six worksheets, one pricing calculator</h2>
+    <ul>
+      <li>Step-by-step pricing method</li>
+      <li>Fillable worksheets for every step</li>
+      <li>Spreadsheet that does the maths</li>
+    </ul>
+  </div>
+  <div class="pages">
+    <img src="../product-files/NAME-previews/page-001.png" alt=""/>
+    <img src="../product-files/NAME-previews/page-005.png" alt=""/>
+    <img src="../product-files/NAME-previews/page-009.png" alt=""/>
+  </div>
+</div>
+</body></html>

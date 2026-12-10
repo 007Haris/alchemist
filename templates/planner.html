@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><title>Weekly Planner</title>
+<style>
+/* alchemist style=calm-planner trim=letter */
+/* Printable / fillable planner. One <section class="page"> per page; .grow fills leftover height.
+   Build: $A pdf planner.html -o product-files/planner.pdf --fillable
+   Fields: wrap <span class="field"> in <a href="https://fill.field/NAME">; checkboxes: <a href="https://fill.check/NAME"><span class="cb"></span></a>.
+   Field names must be unique per page; the builder appends page and index. */
+.ph { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--primary); padding-bottom: 0.08in; margin-bottom: 0.18in; }
+.ph h1 { margin: 0; font-size: 24pt; }
+.ph .meta { font-size: 9pt; color: var(--muted); }
+.days { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 0.14in; }
+.day { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.08in 0.12in; display: flex; flex-direction: column; }
+.day h3 { margin: 0 0 0.04in; font-size: 10pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.day .lines { flex: 1; margin: 0; }
+.day a { display: block; flex: 1; }
+.todo { list-style: none; padding: 0; margin: 0; position: relative; }
+.todo li { position: relative; padding-left: 1.6em; border-bottom: 1px solid var(--border); height: 0.32in; line-height: 0.32in; }
+.todo li .cb { top: 0.09in; }
+.todo li a.t { position: absolute; left: 1.6em; right: 0; top: 0; bottom: 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25in; }
+</style></head>
+<body class="sheet">
+
+<section class="page">
+  <div class="ph"><h1>This week</h1><span class="meta">Week of <a href="https://fill.field/week"><span class="field" style="min-width:8em"></span></a></span></div>
+  <div class="cols">
+    <div class="box" style="min-height:1.1in"><span class="label">Top three outcomes</span>
+      <a href="https://fill.field/outcomes"><span class="field wide" style="height:0.8in;border:0"></span></a></div>
+    <div class="box" style="min-height:1.1in"><span class="label">Not this week</span>
+      <a href="https://fill.field/not"><span class="field wide" style="height:0.8in;border:0"></span></a></div>
+  </div>
+  <div class="days grow">
+    <div class="day"><h3>Monday</h3><a href="https://fill.field/mon"><div class="lines" style="height:100%"></div></a></div>
+    <div class="day"><h3>Tuesday</h3><a href="https://fill.field/tue"><div class="lines" style="height:100%"></div></a></div>
+    <div class="day"><h3>Wednesday</h3><a href="https://fill.field/wed"><div class="lines" style="height:100%"></div></a></div>
+    <div class="day"><h3>Thursday</h3><a href="https://fill.field/thu"><div class="lines" style="height:100%"></div></a></div>
+    <div class="day"><h3>Friday</h3><a href="https://fill.field/fri"><div class="lines" style="height:100%"></div></a></div>
+    <div class="day"><h3>Weekend</h3><a href="https://fill.field/wkd"><div class="lines" style="height:100%"></div></a></div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="ph"><h1>Tasks and review</h1><span class="meta">Tick when done</span></div>
+  <div class="cols grow">
+    <ul class="todo">
+      <li><a href="https://fill.check/t1"><span class="cb"></span></a><a class="t" href="https://fill.field/task1"></a></li>
+      <li><a href="https://fill.check/t2"><span class="cb"></span></a><a class="t" href="https://fill.field/task2"></a></li>
+      <li><a href="https://fill.check/t3"><span class="cb"></span></a><a class="t" href="https://fill.field/task3"></a></li>
+      <li><a href="https://fill.check/t4"><span class="cb"></span></a><a class="t" href="https://fill.field/task4"></a></li>
+      <li><a href="https://fill.check/t5"><span class="cb"></span></a><a class="t" href="https://fill.field/task5"></a></li>
+      <li><a href="https://fill.check/t6"><span class="cb"></span></a><a class="t" href="https://fill.field/task6"></a></li>
+      <li><a href="https://fill.check/t7"><span class="cb"></span></a><a class="t" href="https://fill.field/task7"></a></li>
+      <li><a href="https://fill.check/t8"><span class="cb"></span></a><a class="t" href="https://fill.field/task8"></a></li>
+    </ul>
+    <div style="display:flex;flex-direction:column">
+      <h3 style="margin-top:0">What worked</h3>
+      <a href="https://fill.field/worked" style="flex:1;display:block"><div class="lines" style="height:100%;margin:0"></div></a>
+      <h3>What to change</h3>
+      <a href="https://fill.field/change" style="flex:1;display:block"><div class="lines" style="height:100%;margin:0"></div></a>
+    </div>
+  </div>
+</section>
+
+</body></html>

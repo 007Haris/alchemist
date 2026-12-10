@@ -1,0 +1,17 @@
+{
+ "title": "Price It Right",
+ "subtitle": "A field guide to pricing small digital products",
+ "style": "editorial-minimal",
+ "trim": "6x9",
+ "cover": "design/cover.png",
+ "running_title": "Price It Right",
+ "lang": "en",
+ "description": "One-paragraph description for the EPUB metadata.",
+ "filename": "price-it-right",
+ "chapters": [
+  {"file": "content/01-chapter.html", "label": "01"},
+  {"file": "content/02-worksheet.html", "label": "02", "kind": "worksheet"}
+ ],
+ "notices": ["Educational content. Results depend on your product, audience and market."],
+ "fillable": false
+}
