@@ -5,6 +5,10 @@ No content is written until this brief exists and the user approves it (or said 
 
 ```
 Product name:
+Category (niche > sub-topic > problem > buyer > format):
+One platform or tool:
+One problem, one result:
+Headline:
 Promise (one sentence: buyer + outcome + timeframe or scope):
 Primary buyer:                 Not for:
 Problem (buyer's words):
@@ -13,7 +17,7 @@ Angle / unique mechanism:
 Format and deliverables (file list with page/tab counts):
 Transformation: before -> after
 Proof inside the product (worked examples, case walk-throughs, calculators):
-Price target and tier idea:
+Single price (default $27) and why:
 Style preset (design/styles.json) and why:
 Constraints / assumptions to confirm:
 ```
@@ -31,11 +35,11 @@ Pick from the problem, not habit:
 | teach others | presentation deck + facilitator notes + handouts |
 | reference while working | cheat sheet, quick-reference cards |
 
-## Combination logic (how a $9 idea becomes a $49 product)
-A product earns a higher price by covering the whole job, not by more pages. Combine pieces around one outcome:
-- **Learn** (guide) + **Do** (worksheets/templates) + **Track** (spreadsheet/planner) + **Use now** (swipe file/cheat sheet).
+## Combination logic (how a $9 idea becomes a $27 product)
+A product earns its price by finishing one job, not by more pages. Combine pieces around one problem and one result, in one bundle at one price. Use only the pieces the result needs:
+- **Learn** (guide) + **Do** (worksheets/templates) + **Track** (spreadsheet/planner) + **Use now** (swipe file/cheat sheet) + **Apply** (AI skill for the buyer's own case).
 - Each piece must be referenced from the others: the guide says "open tab 3 now", the spreadsheet links back to the chapter.
-- Drop any piece that does not move the buyer toward the promise.
+- Drop any piece that does not move the buyer toward the promise, or that solves a second problem (list it in `strategy/later-products.md`).
 - Package it as a system with a "Start here" PDF (1-2 pages: what's inside, order of use, first 15 minutes).
 
 ## Uniqueness checklist (at least 3 must be true)

@@ -4,7 +4,9 @@ A Claude Code skill that turns a product idea into a Gumroad product ready to se
 
 **Outputs:** PDF ebooks and workbooks, fillable PDF planners and worksheets, EPUB 3, XLSX calculators and trackers, PPTX decks, covers, thumbnails, preview images, and a `deliverables/NAME.zip` to upload.
 
-**Pricing rule:** the price is never below $19. The target is $49 or more when the product justifies it, which usually means a bundle (guide + workbook + spreadsheet). See `references/pricing.md`.
+**Pricing rule:** one product, one bundle, one price. The default is $27 and the floor is $19. There are no tiers. See `references/offer.md`.
+
+**Give it a topic:** it picks one problem and one buyer, then decides the name, headline, description and price. It shows you one decision card before it builds.
 
 ## Install
 
@@ -20,7 +22,7 @@ You need: Python 3.10+, Google Chrome or Chromium, and Java (for EPUBCheck). Lib
 ## Example requests
 
 - "Make a digital product about meal prepping for shift workers and get it ready for Gumroad."
-- "Turn my notes in `notes/` into a $49 ebook + workbook bundle."
+- "Turn my notes in `notes/` into a $27 ebook + workbook bundle."
 - "Build a fillable weekly planner PDF for freelance designers."
 - "Create a budgeting spreadsheet template I can sell."
 - "Validate this product idea and tell me what to charge: a Notion-to-PDF client onboarding kit."
@@ -45,11 +47,11 @@ You need: Python 3.10+, Google Chrome or Chromium, and Java (for EPUBCheck). Lib
 
 `tests/run.sh` builds a full sample product, *Price It Right*, from the shipped templates. It produces a 6×9 PDF with a fillable worksheet, an EPUB, a 27-field letter planner, an XLSX pricing calculator, a 16:9 PPTX deck, a cover, a thumbnail, preview images, the listing files and the ZIP. It then confirms that the checkers reject bad input.
 
-Last run (2026-12-11, Fedora, Chrome, EPUBCheck 5.4.0): **23 passed, 0 failed**, including:
+Last run (2026-12-11, Fedora, Chrome, EPUBCheck 5.4.0): **24 passed, 0 failed**, including:
 
 - EPUBCheck: 0 errors, 0 warnings
 - The planner PDF has 27 named form fields
-- The XLSX at a $49 price gives `Dashboard!C5 = 43.6` net per sale, 23 sales for the goal and 61 Standard-tier sales. At $9 it flags "Below $19 floor".
+- The XLSX at a $49 price gives `Dashboard!C5 = 43.6` net per sale, 23 sales for the goal and 61 sales at the $19 floor. At $9 it flags "Below $19 floor".
 - `package` rejects a `TODO` placeholder and a non-square thumbnail. `png` refuses HTML that points to a missing image. `pdf-check` rejects `fill.field` links that were not turned into form fields.
 
 Run it yourself: `tests/run.sh` (add `--keep` to inspect the output in `/tmp`).
@@ -69,7 +71,7 @@ Run it yourself: `tests/run.sh` (add `--keep` to inspect the output in `/tmp`).
 
 ```
 SKILL.md            router: workflow stages, commands, rules
-references/         research, strategy, writing, design, formats, pricing, gumroad
+references/         offer, research, strategy, pricing, writing, design, formats, gumroad, playbook, x-engine
 scripts/            alchemist.py (single CLI)
 design/             base.css, styles.json (8 style presets), epub.css
 templates/          book/, planner.html, cover.html, preview.html, xlsx_builder.py, pptx_builder.py

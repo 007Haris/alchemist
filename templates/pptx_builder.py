@@ -26,12 +26,12 @@ SLIDES = [
      "notes": "Anchor the whole talk on outcomes. Give one example from your own product."},
     {"kind": "bullets", "title": "Three inputs set the price", "bullets": ["The outcome, in one sentence", "The cost of the problem", "The market band"],
      "notes": "Walk through each input. Ask the room for a product to use as a running example."},
-    {"kind": "stat", "value": "23", "label": "sales at $49 reach $1,000 a month", "title": "Higher price, fewer buyers needed",
-     "notes": "Net after Gumroad's 10% + $0.50 fee is $43.60 per sale. At $19 you need 61 sales."},
-    {"kind": "split", "title": "Basic or bundle?", "left": ("Basic, $19", "Guide only. Good entry point."),
-     "right": ("Standard, $49", "Guide, workbook and calculator. Most buyers pick this."),
-     "notes": "Show the tier table. Point out the middle tier is the default choice."},
-    {"kind": "close", "title": "Price it today", "sub": "Fill in the worksheet, then pick a tier.",
+    {"kind": "stat", "value": "43", "label": "sales at $27 reach $1,000 a month", "title": "Higher price, fewer buyers needed",
+     "notes": "Net after Gumroad's 10% + $0.50 fee is $23.80 per sale. At $19 you need 61 sales."},
+    {"kind": "split", "title": "Guide alone or one bundle?", "left": ("Guide alone", "Explains the method. The buyer still has to build the tools."),
+     "right": ("One bundle, $27", "Guide, workbook and calculator. One price, nothing to choose."),
+     "notes": "Explain why one complete bundle at one price is easier to buy."},
+    {"kind": "close", "title": "Price it today", "sub": "Fill in the worksheet, then set one price.",
      "notes": "Close with the action. Share where the worksheet lives."},
 ]
 

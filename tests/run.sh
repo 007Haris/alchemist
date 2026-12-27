@@ -46,7 +46,7 @@ Set a price for your ebook, template or planner in one afternoon, with numbers y
 ## What is inside
 - Price It Right guide (PDF and EPUB): how to price from the outcome, the cost of the problem and the market band.
 - Fillable pricing worksheet and weekly planner (PDF).
-- Pricing calculator (XLSX): enter a price and a monthly goal, see sales needed per tier.
+- Pricing calculator (XLSX): enter a price and a monthly goal, see sales needed at each price.
 - Workshop slides (PPTX) with speaker notes.
 
 ## Who it is for
@@ -56,7 +56,7 @@ Creators selling their first or second digital product on Gumroad.
 **Does the calculator work in Google Sheets?** Yes. Upload the XLSX and open it with Sheets.
 EOF
 printf 'pricing, digital products, gumroad, ebook, calculator, worksheet, creator tools\n' > "$G/tags.md"
-printf 'Basic $19: guide only.\nStandard $49: guide, worksheets, calculator and slides.\n' > "$G/pricing.md"
+printf 'Price: $27. One bundle: guide, worksheets, calculator and slides.\n' > "$G/pricing.md"
 printf '1. Name\n2. Price\n3. Upload deliverables/price-it-right.zip\n4. Cover and thumbnail\n5. Description\n' > "$G/gumroad-upload-checklist.md"
 
 t "lint listing"      $A lint "$G/listing-description.md"
@@ -64,6 +64,7 @@ t "package"           $A package "$P"
 t "zip built"         test -s "$P/deliverables/price-it-right.zip"
 
 # negative tests: the checkers must catch these
+t "one buyer zip only" bash -c "[ \$(ls '$P/deliverables'/*.zip | wc -l) -eq 1 ]"
 echo "TODO write this" >> "$G/listing-description.md"
 tf "package rejects placeholder" $A package "$P" --no-zip
 sed -i '$d' "$G/listing-description.md"

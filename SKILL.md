@@ -1,41 +1,63 @@
 ---
 name: alchemist
-description: Digital product studio. Researches a product idea, plans it, writes it, designs it, builds the real files, checks them, prices it and prepares a complete Gumroad listing. Outputs sellable files - designed PDF ebooks and guides, workbooks, fillable PDFs, printable planners and checklists, EPUB, XLSX calculators and trackers, PPTX templates, covers, thumbnails and preview images - plus title, description, tags, price tiers, FAQ, license and launch copy. Use when the user asks to "make a digital product", "create an ebook / workbook / planner / template / toolkit to sell", "build a Gumroad product", "turn this into a product", "validate a product idea", "price my product", "write a Gumroad listing", "package this for Gumroad", or says "alchemist". Not for physical print-on-demand interiors with bleed specs (adapt manually), courses hosted on video platforms, or Etsy/Canva-template listings (use digital-product).
+description: Digital product studio, from idea to sales. Researches, validates, pre-sells, plans, writes, designs, builds, checks, prices, lists and markets digital products. Give it only a topic, idea or product name and it decides the problem, name, headline, description and single price. Outputs real files (PDF ebooks and guides, workbooks, fillable PDFs, planners, checklists, EPUB, XLSX trackers, PPTX templates, covers, previews) plus the Gumroad listing and launch copy. Also covers Canva templates, printables, wall art sizing, courses, prompt packs, Etsy/Shopify listings, sales funnels and X (Twitter)/Pinterest/YouTube/Threads/LinkedIn/Medium promotion. Use for any digital product task, such as "make a digital product", "create an ebook / workbook / planner / template / toolkit to sell", "validate a product idea", "price my product", "write a Gumroad / Etsy listing", "promote my product", or "alchemist".
 ---
 
 # Alchemist
 
-Turn an idea into a finished product a stranger would pay $19-$49+ for. Every stage writes files into one product folder. Every file is checked by a script before you call it done.
+Turn an idea into a finished product a stranger would gladly pay $27 for. Every stage writes files into one product folder. Every file is checked by a script before you call it done.
 
 `A=~/.claude/skills/alchemist/scripts/alchemist.py` (it re-runs itself inside the skill's `.venv`). Run `$A doctor` once per session; fix anything MISSING with `~/.claude/skills/alchemist/install.sh`.
 
 ## Hard rules
 
-1. **Price floor $19. Target $49+ when the content justifies it.** Never list below $19. If the idea cannot support $19, say so and propose the bundle or format change that would (`references/strategy.md`, combination logic).
+1. **One product, one price.** No tiers, versions or Basic/Pro splits. Everything made for the product goes in one bundle. Default **$27**, floor **$19**, above $27 only with evidence (`references/offer.md`, section 8). Go below $19 only if the user sets that price. Free lead magnets are allowed.
+   **One problem, one solution.** Each product solves one problem for one buyer with one result. Every file serves that result; anything else is a later product. One platform or tool per product: Google Ads, Meta Ads and TikTok Ads are three products, built and promoted separately (`references/offer.md`, section 1).
 2. **Real files only.** No mock files, no "insert content here", no lorem ipsum, no fake testimonials, fake sales numbers or invented statistics. `lint` and `package` fail on placeholders.
 3. **No fabrication.** Facts, numbers and quotes come from sources you opened in this session, cited in `research/`. If unsure, write around it or mark it for the user to confirm.
 4. **Check, then claim.** Never report a file as done until its check command passed and you looked at its preview image.
 5. **Ask before anything public.** Publishing, Gumroad API writes, emails and social posts need the user's yes. Drafts in files are fine.
 6. **Legal.** Bundled fonts are OFL. Do not use copyrighted text, brand logos or images you have no right to. No PLR/MRR resale rights products, no medical, legal or financial promises (Gumroad prohibits some; see `references/gumroad.md`).
 
+## When the user gives only a topic, idea or name
+
+Do not ask them to choose the name, headline, description, format or price. You decide.
+
+1. Read `references/offer.md`. If the topic covers several platforms or audiences, split it first. Then list the specific problems inside the strongest one.
+2. Research demand and competitors, then pick one problem and one buyer. If the user gave a product name, keep its intent and sharpen it; show their version beside yours.
+3. Write the name, category, headline, description opening, file list and single price. Save them in `strategy/offer.md`.
+4. Show the decision card (`offer.md`, section 9) and stop for one yes. They can change any line. If they said "just build it", show the card and continue.
+5. After the yes, build, check, list and package without more questions, unless a fact only the user knows is missing.
+
+If demand is weak, say so on the card and suggest a sharper problem from the same topic.
+
+## Selling playbook
+
+`references/playbook.md` holds the user's store defaults, the outcome-first test, validation and pre-selling, Canva/Etsy/wall art specs, organic traffic and email funnels. Read it at intake for every product.
+
+`references/x-engine.md` holds the X (Twitter) process: posts, funnel, emails, 3-month plan, sponsorships, and the tactics to avoid. Read it for promotion, traffic or growth plans.
+
+If the user asks for only one part (Etsy tags, a pin batch, an outreach message, an email sequence), go straight to that phase and deliver it. Do not run the full build workflow. For a core or educational offer, propose pre-selling before the full build; the user decides.
+
 ## Workflow (stage gates in order; skip a stage only if the user already supplied its output)
 
 | # | Stage | Read | Output in the product folder |
 |---|-------|------|------------------------------|
-| 0 | Intake | this file | `strategy/intake.md`: idea, buyer, format wishes, deadline |
-| 1 | Research | `references/research.md` | `research/market-research.md`, `research/opportunity-score.md` |
-| 2 | Strategy | `references/strategy.md` | `strategy/product-brief.md`, `strategy/content-outline.md` |
-| 3 | Pricing | `references/pricing.md` | `gumroad/pricing.md` (tiers, launch discount) |
+| 0 | Intake | this file, `references/offer.md`, `references/playbook.md` | `strategy/intake.md`: idea, buyer, format wishes, deadline |
+| 1 | Research | `references/research.md`, playbook phases 1-2 | `research/market-research.md`, `research/opportunity-score.md` |
+| 2 | Offer and strategy | `references/offer.md`, `references/strategy.md` | `strategy/offer.md`, `strategy/product-brief.md`, `strategy/content-outline.md` |
+| 3 | Pricing | `references/pricing.md` | `gumroad/pricing.md` (one price, launch discount) |
 | 4 | Writing | `references/writing.md` | `content/*.html` fragments, `src/build_*.py` builders |
 | 5 | Design | `references/design.md` | style choice, `design/cover.html`, worksheet layouts |
 | 6 | Build | `references/formats.md` | `product-files/*` (PDF, EPUB, XLSX, PPTX, ZIP contents) |
 | 7 | QA | `references/design.md` (visual QA loop) | `quality/qa-report.md` |
-| 8 | Listing | `references/gumroad.md` | everything in `gumroad/` |
+| 8 | Listing | `references/gumroad.md`, `references/offer.md` sections 4-7, playbook phase 5 | everything in `gumroad/` |
 | 9 | Package | `references/formats.md` | `deliverables/PRODUCT.zip` |
+| 10 | Promote (when asked) | `references/x-engine.md`, playbook phases 6-7 | `marketing/`: posts, pins, emails, calendar (drafts) |
 
 Start: `$A init "Product Name"` creates `~/EscaNor/Alchemist-Production/product-name/` (override with `--root` or `ALCHEMIST_OUT`).
 
-**Gate after stage 2:** show the user the one-paragraph brief, the format list, the outline and the proposed price, and wait for approval before writing 20+ pages. For a request that already says "just build it", state the brief in your reply and continue.
+**Gate after stage 2:** show the user the decision card and the outline, and wait for approval before writing 20+ pages. For a request that already says "just build it", show the card in your reply and continue.
 
 ## Commands
 
@@ -64,10 +86,25 @@ Any HTML file containing the comment `/* alchemist style=NAME trim=6x9 */` insid
 - `xlsx_builder.py`: calculator/tracker with Start here, Inputs, Dashboard, Lists tabs.
 - `pptx_builder.py`: 16:9 deck with speaker notes in a style palette.
 
-## Product shapes that reach $49+
+## Product shape worth $27
 
-A single short PDF rarely earns $49. Stack outcomes: guide + workbook + tool (XLSX) + checklist + templates, each solving a named step. `references/strategy.md` has the combination logic and the uniqueness checklist; `references/pricing.md` the tiers (Basic $19-29 / Standard $49 / Pro $79-149).
+One result, with the pieces that get the buyer there: a focused guide, the sheets that do the work, the helper materials the method uses, an AI skill that applies it to the buyer's case, and a one-page quick start (`references/offer.md`, section 8; build rules in `references/formats.md`). Add a piece only if it moves the buyer to the same result. `references/strategy.md` has the combination logic and uniqueness checklist.
+
+## Lessons from the first real product (AI Ads Operator Kit, 2026-12)
+
+Its scope was wrong: one kit for every ad platform. Keep only these build lessons.
+
+- **No author name or brand placeholder.** Never print "Author Name" on covers, title pages, copyright lines or EPUB metadata. Leave the field out until the user gives a name. Build every file first, then search the whole product for `Author Name` before packaging.
+- **Rebuild after every content change.** Fixes to source files do not change built PDFs. Rebuild, then re-check the built file, not the source.
+- **Facts come from the files.** Take page counts, field counts and tab names from `pdfinfo`, `pdf-check` and the workbook itself. Never from planning notes. Notes said "2 pages"; the file had 7.
+- **Wide tables shrink the page.** A table that overflows makes Chrome scale the whole page down, so the cover looked tiny. Wrap or shorten it, then view the contact sheet.
+- **Fillable fields need visible boxes.** `fill.field` and `fill.check` links must be styled (`.field`, `.chk` classes in `design/base.css`) or the PDF shows plain text. Open a preview image to confirm.
+- **Create the Gumroad files the gate wants first.** `package` requires `cover-image.png`, `thumbnail.png`, `product-title.md`, `listing-description.md`, `tags.md`, `pricing.md`, `gumroad-upload-checklist.md`. Write the listing as one `listing.md` if you like, then split it into these.
+- **One buyer zip.** `package` builds a single zip with every product file.
+- **Preview images use real pages.** Render previews from the actual PDF/XLSX/PPTX pages. Do not invent features, stats or testimonials.
+- **Placeholders.** `[NEED: ...]` stays until the user answers. If the user says "sensible defaults", fill them, say which are defaults, and keep personal contact details out of public text.
+- **Long jobs:** one product has 8+ files. Build and check one deliverable at a time, and tell the user what is done after each.
 
 ## Final report to the user
 
-List: product folder path, each deliverable with page count/size, check results (pass/fail lines from the commands, verbatim), the price and tiers, what you could not verify, and the exact manual steps left in Gumroad (`gumroad/gumroad-upload-checklist.md`). If the Gumroad connector is available, offer to create a draft product; never publish without a yes.
+List: product folder path, each deliverable with page count/size, check results (pass/fail lines from the commands, verbatim), the price, what you could not verify, and the exact manual steps left in Gumroad (`gumroad/gumroad-upload-checklist.md`). If the Gumroad connector is available, offer to create a draft product; never publish without a yes.

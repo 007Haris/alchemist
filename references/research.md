@@ -1,5 +1,7 @@
 # Market research
 
+Start from the problem list in `offer.md` section 1. Collect the exact moments buyers hate: they become the "without" half of the headline.
+
 Goal: prove a buyer exists, find what they already pay for, and find the gap. Research is evidence, so every claim gets a source URL or is labelled "assumption".
 
 ## Sources (use WebSearch and WebFetch; open pages, do not trust snippets)

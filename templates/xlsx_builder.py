@@ -75,7 +75,7 @@ def start_here(wb):
     title(ws, TITLE, "Works in Excel 2016+, LibreOffice and Google Sheets (File > Import).")
     steps = ["Go to the Inputs tab. Shaded cells are the only ones you type in.",
              "Enter your price, costs and goal. Sample numbers are filled in so you can see it work.",
-             "Read the Dashboard: sales needed, net per sale and the tier comparison.",
+             "Read the Dashboard: sales needed, net per sale and the price comparison.",
              "Try a second price in Inputs and compare.",
              "To start clean, clear the shaded cells. Sheets are protected without a password (Review > Unprotect)."]
     ws["B5"] = "How to use"
@@ -90,7 +90,7 @@ def start_here(wb):
 def inputs(wb):
     ws = wb.create_sheet("Inputs")
     title(ws, "Inputs", "Shaded cells only. Hover a cell to see what it accepts.")
-    row(ws, 5, "Price", 49, MONEY, True, "What the buyer pays, in USD")
+    row(ws, 5, "Price", 27, MONEY, True, "What the buyer pays, in USD")
     row(ws, 6, "Platform fee %", 0.10, PCT, True, "Gumroad direct sales: 10%")
     row(ws, 7, "Fixed fee per sale", 0.50, MONEY, True, "Gumroad: $0.50")
     row(ws, 8, "Monthly income goal", 1000, MONEY, True)
@@ -122,12 +122,12 @@ def dashboard(wb):
     red = PatternFill("solid", fgColor="F8D7DA")
     ws.conditional_formatting.add("C8", CellIsRule(operator="equal", formula=['"Below $19 floor"'], fill=red))
 
-    ws["B11"] = "Tier comparison"
+    ws["B11"] = "Price comparison"
     ws["B11"].font = Font(name=FONT, size=12, bold=True, color=hexc("accent"))
-    for j, h in enumerate(["Tier", "Price", "Net per sale", "Sales for goal"], 2):
+    for j, h in enumerate(["Option", "Price", "Net per sale", "Sales for goal"], 2):
         c = ws.cell(12, j, h)
         c.font, c.fill = Font(name=FONT, size=10, bold=True, color="FFFFFF"), HEAD
-    for i, (name, price) in enumerate([("Basic", 19), ("Standard", 49), ("Pro", 99)], 13):
+    for i, (name, price) in enumerate([("Floor", 19), ("Default", 27), ("Higher", 47)], 13):
         ws.cell(i, 2, name).font = Font(name=FONT)
         ws.cell(i, 3, price).number_format = MONEY
         ws.cell(i, 4, f"=C{i}*(1-Inputs!$C$6)-Inputs!$C$7").number_format = MONEY

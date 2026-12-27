@@ -40,6 +40,16 @@ Check: `$A pptx-check deck.pptx` and `$A previews deck.pptx` (LibreOffice render
 ## DOCX (editable templates, contracts, SOPs)
 Use the anthropic-skills:docx skill if available; otherwise python-docx is not bundled, so prefer delivering editable templates as XLSX/PPTX or Markdown plus PDF.
 
+## AI skill for the buyer
+A Claude skill that does the product's one job with the buyer's own details. Include it by default (`offer.md`, section 8).
+- Source in `src/skill/SKILL-NAME/`: `SKILL.md` with `name` (lowercase-hyphens) and `description` (what it does and when to use it), plus `references/` holding the product's method, templates and rules. Use the skill-creator skill if available.
+- One job only. It asks for the buyer's inputs, applies the guide's method and returns a finished result. It must agree with the guide and sheets.
+- Write it for the buyer: no paths, names, accounts or tools from this computer. No secrets. No scripts unless the job needs them.
+- Test it on 3 realistic buyer cases before shipping and save the results in `quality/skill-tests.md`. Fix it until all three give usable output.
+- Ship `product-files/SKILL-NAME.zip` with the skill folder at the top level, plus a one-page install PDF. Check Claude's current upload steps and plan requirements first (verify).
+- Add a copy-paste prompt version for buyers who use another AI tool. The guide and sheets must work without any AI.
+- State in the listing and FAQ that the skill needs a Claude account. Do not imply Anthropic made or endorses it.
+
 ## Images
 `$A png file.html -o out.png --size 1280x720 [--scale 2] [--jpeg]`. Cover 1280x720 (or 1600x900), thumbnail 1200x1200, EPUB cover 1600x2400, social 1080x1350.
 Previews: `$A previews product.pdf --pages 1,3-5`, then compose the best pages into 16:9 preview images with `templates/preview.html`.
