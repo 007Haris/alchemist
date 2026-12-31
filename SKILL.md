@@ -18,6 +18,7 @@ Turn an idea into a finished product a stranger would gladly pay $27 for. Every 
 4. **Check, then claim.** Never report a file as done until its check command passed and you looked at its preview image.
 5. **Ask before anything public.** Publishing, Gumroad API writes, emails and social posts need the user's yes. Drafts in files are fine.
 6. **Legal.** Bundled fonts are OFL. Do not use copyrighted text, brand logos or images you have no right to. No PLR/MRR resale rights products, no medical, legal or financial promises (Gumroad prohibits some; see `references/gumroad.md`).
+7. **Product images are made in Canva only.** Cover, preview slides and thumbnail are designed in the user's Canva, never rendered by you (`$A png`, HTML, Python). This overrides every other image step in this skill. Make one design: cover plus preview slides (1280x720, cover is slide 1) and the thumbnail as its own 1200x1200 page. Use one calm, muted colour scheme across all of them, mockup screenshots included. Never export or download them: give the Canva links and let the user review and download. Download only after the user says to. `package` needs `gumroad/cover-image.png` and `thumbnail.png`: the user places them there.
 
 ## When the user gives only a topic, idea or name
 
@@ -31,6 +32,10 @@ Do not ask them to choose the name, headline, description, format or price. You 
 
 If demand is weak, say so on the card and suggest a sharper problem from the same topic.
 
+## House style
+
+`references/house-style.md` holds the owner's rules for titles, one-platform products, planning, demos, images and publishing. Read it at intake for every product. It wins over the other references.
+
 ## Selling playbook
 
 `references/playbook.md` holds the user's store defaults, the outcome-first test, validation and pre-selling, Canva/Etsy/wall art specs, organic traffic and email funnels. Read it at intake for every product.
@@ -43,7 +48,7 @@ If the user asks for only one part (Etsy tags, a pin batch, an outreach message,
 
 | # | Stage | Read | Output in the product folder |
 |---|-------|------|------------------------------|
-| 0 | Intake | this file, `references/offer.md`, `references/playbook.md` | `strategy/intake.md`: idea, buyer, format wishes, deadline |
+| 0 | Intake | this file, `references/house-style.md`, `references/offer.md`, `references/playbook.md` | `strategy/intake.md`: idea, buyer, format wishes, deadline |
 | 1 | Research | `references/research.md`, playbook phases 1-2 | `research/market-research.md`, `research/opportunity-score.md` |
 | 2 | Offer and strategy | `references/offer.md`, `references/strategy.md` | `strategy/offer.md`, `strategy/product-brief.md`, `strategy/content-outline.md` |
 | 3 | Pricing | `references/pricing.md` | `gumroad/pricing.md` (one price, launch discount) |
@@ -66,7 +71,7 @@ Start: `$A init "Product Name"` creates `~/EscaNor/Alchemist-Production/product-
 | Tools ready? | `$A doctor` / `$A fonts` |
 | Ebook/workbook PDF (+EPUB) | `$A book book.json -o product-files --epub` |
 | One-off PDF (planner, checklist, cards) | `$A pdf page.html -o out.pdf [--fillable]` |
-| Cover, thumbnail, preview image | `$A png design/cover.html -o gumroad/cover-image.png --size 1280x720 --scale 2` |
+| Cover, thumbnail, preview images | Canva only, no download (hard rule 7) |
 | Page previews + contact sheet | `$A previews FILE.pdf/.pptx [--pages 1,3-5]` |
 | PDF checks | `$A pdf-check FILE.pdf --size 6x9` |
 | EPUB check | `$A epub-check FILE.epub` |

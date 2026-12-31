@@ -12,7 +12,8 @@ The user gives a topic, a rough idea or a product name. You decide the rest: the
 - When you split a topic, pick the strongest one to build now and list the others on the decision card as later products. Never join them into one master kit.
 - **Lesson (AI Ads Operator Kit, 2026-12):** one kit for every ad platform was the wrong product from the start. The user is dropping it. Do not use its scope, size or pricing as a model.
 - List 5-10 specific problems inside the topic. Pick one by pain, proof that people already pay or search for a fix, and whether files alone can solve it.
-- Every file in the product must serve that one result. A file that solves a second problem is a separate product: write it in `strategy/later-products.md` and leave it out.
+- Exception: a platform product also teaches that one platform (`house-style.md`, Part A).
+- Every other file must serve that one result. A file that solves a second problem is a separate product: write it in `strategy/later-products.md` and leave it out.
 - Test 1: would every buyer use every file? If some would skip a section because it is not their platform or situation, split it.
 - Test 2: finish "After using this, the buyer can ___" without the word "and". If you cannot, narrow it.
 
