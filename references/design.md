@@ -34,7 +34,8 @@ Inline SVG in `<figure>`. Max 9 nodes and 12 connectors; split bigger ones. 4px 
 
 ## Cover (templates/book/design/cover.html)
 - Ebook cover ratio 2:3 (1600x2400). Gumroad cover 16:9 (1280x720 or 1600x900). Thumbnail square (1200x1200 rendered, shown at 600).
-- Title readable at thumbnail size: 6 words or fewer on the title line, high contrast, one focal element.
+- Gumroad thumbnail: use the 3D box in `thumbnail-box.md`, with the full title.
+- Title readable at thumbnail size: 6 words or fewer per line, high contrast, one focal element.
 - Mockups: show real interior pages (render pages with `previews`, then compose them on the 16:9 canvas). Never fake a 3D device photo.
 - For generated imagery, use an image skill if installed (atelier, canvas-design). Otherwise typographic covers win over bad illustration.
 

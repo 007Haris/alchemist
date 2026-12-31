@@ -34,6 +34,10 @@ Shapes that differ from each other (invented examples):
 ## Images
 
 - Etsy-bestseller style: large headline, real page mockups, badges, "what's included", "how it works", a comparison slide.
+- Thumbnail: always follow `thumbnail-box.md` (approved standard, with code). One upright 3D product box that looks like a book cover, on a clean background. Full title on the front, short title on the spine, one key phrase in a highlight pill. Graphics must show the topic itself, never an unrelated metaphor (no medical props for an ads product).
+- Work a platform's logo into the scene. Never paste it in a corner.
+- Never use Canva AI generation or any limited credits without asking first. Build with native shapes and text.
+- If the wanted look is unclear, ask for reference images before designing. Get the thumbnail approved first, then the cover, then the carousel.
 - 8 carousel slides (cover is slide 1) plus the thumbnail, which is the image people see first.
 - Product files use the same colour scheme as the images.
 - No invented ratings, sales counts or "bestseller" badges.
