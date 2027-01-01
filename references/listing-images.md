@@ -153,7 +153,7 @@ return ops;
 
 ## Download, after approval only
 
-1. Export the design as PNG at its own size.
+1. Export the design as PNG at its own size. The links are long and expire, so copy them whole. If one page fails, export that page again.
 2. Save every file in the product's `gumroad/` folder with the names in "The standard pages".
 3. Check that the number of files matches the design, that the sizes are 1280x720 and 1200x1200, and look at each one.
 4. Next step: `gumroad-publish.md`.

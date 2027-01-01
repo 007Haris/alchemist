@@ -1,6 +1,6 @@
 # Gumroad: from finished files to a live listing
 
-The fixed workflow. Claude does the uploading, the user approves. Follow the steps in order.
+The fixed workflow for a new product. Claude does the uploading, the user approves. Follow the steps in order. Product already on sale? Use `update-live-product.md`.
 
 `draft through the Gumroad connector > user logs in > upload in the browser > verify > user's go-ahead > publish > check the public page`
 
@@ -43,7 +43,7 @@ Selecting and deleting marker lines in the editor is unreliable. Use the links.
 ## 4. Thumbnail, refund and ZIP
 
 1. Product tab: upload `thumbnail.png` in the Thumbnail section's file input.
-2. Settings: turn on "Specify a refund policy for this product" and choose the period the listing promises. It starts at 30 days; the house default is 14.
+2. Settings: turn on "Specify a refund policy for this product" and choose the period the listing promises. It starts at 30 days; the house default is 14, so change it and read it back (`gumroad.md`, "Refund policy").
 3. "Save and continue". On a draft this saves and opens the Content tab. It does not publish.
 4. Content tab: upload `deliverables/PRODUCT.zip`. Wait until its name and size show.
 5. Click "Save changes" by its element reference. **The Publish button sits right beside it.** Never click there by coordinates.
@@ -68,6 +68,12 @@ Give the user the draft links, the results, and what you could not verify (untim
 3. `publish_product` for each one.
 4. Open every public page without a login: page loads, title, price, refund line, every description image, no marker, no "not currently for sale".
 5. Report the live links. Suggest that the user opens one product while logged in and downloads the ZIP. Posting launch copy needs its own yes.
+
+## Editor facts
+
+- Changes made through the connector do not show in an editor tab that is already open. Reload before you save there, or the old text goes back.
+- The editor shows a live preview with the same words. A search finds both copies; the first is normally the editor.
+- Gumroad help pages load by script. If a fetch returns only the title, open them in the browser with the full address, for example `help/article/51-what-is-gumroads-refund-policy`.
 
 ## If something is missing
 

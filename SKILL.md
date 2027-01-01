@@ -85,6 +85,8 @@ If the user asks for only one part (Etsy tags, a pin batch, an outreach message,
 | 12 | Publish | `references/gumroad-publish.md` section 6 | live links, public pages checked |
 | 13 | Promote (when asked) | **merlin**; `references/x-engine.md`, playbook phases 6-7 | `marketing/`: posts, pins, emails, calendar (drafts) |
 
+**Product already on sale?** Follow `references/update-live-product.md` instead: backup, content check, approval, rebuild, images, listing, full check, go-ahead, live update. Keep the title, price and web address unless the user changes them.
+
 Start: `$A init "Product Name"` creates `~/EscaNor/Alchemist-Production/product-name/` (override with `--root` or `ALCHEMIST_OUT`).
 
 **Gate after stage 2:** show the user the decision card and the outline, and wait for approval before writing 20+ pages. For a request that already says "just build it", show the card in your reply and continue.

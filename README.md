@@ -38,6 +38,7 @@ Alchemist loads them by itself at the right step. They are optional and installe
 - "Create a budgeting spreadsheet template I can sell."
 - "Validate this product idea and tell me what to charge: a Notion-to-PDF client onboarding kit."
 - "Write the Gumroad listing for the product in `Alchemist-Production/price-it-right`."
+- "Update my old product to the new standard and refresh its Gumroad page."
 - "Package this product for Gumroad", which runs the checks and builds the ZIP.
 
 ## Commands (`scripts/alchemist.py`)
@@ -82,7 +83,7 @@ Run it yourself: `tests/run.sh` (add `--keep` to inspect the output in `/tmp`).
 
 ```
 SKILL.md            router: workflow stages, commands, rules
-references/         offer, research, strategy, pricing, writing, design, formats, thumbnail-box, listing-images, gumroad, gumroad-publish, house-style, companion-skills, playbook, x-engine
+references/         offer, research, strategy, pricing, writing, design, formats, thumbnail-box, listing-images, gumroad, gumroad-publish, update-live-product, house-style, companion-skills, playbook, x-engine
 scripts/            alchemist.py (single CLI)
 design/             base.css, styles.json (8 style presets), epub.css
 templates/          book/, planner.html, cover.html, preview.html, xlsx_builder.py, pptx_builder.py

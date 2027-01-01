@@ -15,11 +15,12 @@ Facts below were read from Gumroad help pages on 2026-12-11. Gumroad changes thi
 | Versions | Each version: name, description, added amount over the base price, optional quantity limit, own content. **We do not use versions: one product, one price.** | help/article/126 |
 | Bundles | Group your own products. No bundle inside a bundle. One variant per product. Page shows combined value crossed out. | help/article/339 |
 | Files | Free products 250 MB. Priced above $0.99: up to 20 GB per file, unlimited files. PWYW with $0 minimum: 250 MB total. | help/article/289 |
-| Refund policy | Product tab > Settings. Optional fine print opens in a modal. | help/article/335 |
+| Refund policy | Optional. Set per product in Product tab > Settings: none, no refunds, 7, 14 or 30 days, 6 months. Starts at 30 when switched on. Optional fine print opens in a modal. Gumroad includes the policy in dispute replies. | help/article/335, read 2027-01-01 |
+| Refunds you cannot block | Gumroad may refund within 90 days to prevent a dispute. EU buyers get 14 days and Brazilian buyers 7 days, also on digital products. If more than 1% of customers dispute, Gumroad enforces a policy on the whole account. | help/article/51, read 2027-01-01 |
 | Fees | Direct sales 10% + $0.50 plus processing 2.9% + $0.30. Discover sales 30% flat. | help/article/66 |
 | Discover | Needs payout settings, $100+ in real sales, a successful sale on the product, a category, ratings on. Tags are set on the Share tab. | help/article/79 |
 | SEO | No product-level meta title field found. Use the product name and first paragraph as the search snippet. | (verify) |
-| Tags | No official limit found. Use 5-10 specific tags that match buyer searches. | (verify) |
+| Tags | Up to 10, each 2 to 20 characters. Use specific tags that match buyer searches. | Gumroad connector |
 
 ## Prohibited (do not build these for Gumroad)
 Resold PLR/MRR content or resold templates, fonts or presets; physical products; AI services fulfilled off-platform; event tickets; game keys or cheats; NSFW (see help/article/156); food, medical, skincare, credit repair, gift cards; hateful content; anything delivered only off Gumroad. Health, money and legal products must be educational, not advice. Do not promise results.
@@ -67,6 +68,14 @@ Write the text around the chosen images, so each picture shows what the lines ne
 - Skip "About the author" unless the user gave facts for it.
 
 Rules: no fabricated testimonials, sales numbers, ratings, credentials or "as seen in". No income, health or legal outcome promises. No countdown or fake scarcity. Every number must trace to the product or `research/`. Gumroad renders headings, bold, lists, images and embeds; keep paragraphs to 3 lines.
+
+## Refund policy
+
+House default: **on, 14 days, for every product.** A new store has no reviews, so the promise lowers the buyer's risk. A refund is also safer than a bank dispute, and EU buyers have the right anyway.
+
+- Setting, description, last image and receipt must all say the same period.
+- The user decides. If they want it off, say what that does not stop (table above), then change all four places, not only the setting. "No refunds allowed" tells buyers more than an empty setting does.
+- Suggest a review after about 50 sales. That number is a judgement, not a Gumroad rule.
 
 ## Call to action
 Gumroad offers preset button texts ("I want this!", "Buy this", "Pay") (verify current list). Pick the one that fits the tone and note it in the checklist.

@@ -33,6 +33,18 @@ Shapes that differ from each other (invented examples):
 7. **Upload:** Claude adds the cover, thumbnail, description images and buyer ZIP (`gumroad-publish.md`).
 8. **Publish** only after the user has checked the drafts and said to go ahead.
 
+## Working with the owner
+
+- Old product to refresh? Follow `update-live-product.md`.
+- Never change a finished design, file or listing that the owner did not name. Copy it, or ask.
+- Change only the settings that were asked for or listed in the plan. If you find another one that is wrong, report it and ask.
+- Approval for one step is not approval for the next. The live page always needs its own go-ahead.
+- Asked for an opinion, answer first: yes or no, the main reason, and what would change your mind. If your advice reverses an earlier decision, say so.
+- Before a change, name every place it touches, so that text, images, settings and files still agree afterwards.
+- Check facts about a platform on its own pages before acting on them.
+- Keep replies short and plain. End with what is done, what is not tested, and the one decision left.
+- When the owner corrects how you work, save the rule at once and apply it to the next product too.
+
 ## Documents
 
 - Always use the frontend-slides skill for the look of every product document (guide, playbook, checklist, worksheet, brief). Load it yourself before building (`companion-skills.md`). Plain print styles alone were rejected as too simple.
@@ -60,9 +72,10 @@ Shapes that differ from each other (invented examples):
 
 Run section 5 of `gumroad-publish.md`. Also:
 
-- Refund policy setting matches the FAQ (14 days).
+- Refund policy is on at 14 days and matches the description, the last image and the receipt.
 - AI skill tested and the time claim timed, or the user told they were not.
 - The user has seen the drafts and said to publish.
+- Licence wording is the same in the product files and the listing.
 
 ## Reporting
 
