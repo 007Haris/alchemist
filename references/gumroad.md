@@ -34,23 +34,37 @@ Resold PLR/MRR content or resold templates, fonts or presets; physical products;
 3. `tags.md`: 5-10 tags, lowercase, buyer words. One category suggestion.
 4. `pricing.md`: from `references/pricing.md`.
 5. `main-cover-image.png` 1280x720, `thumbnail.png` 1200x1200 (Gumroad needs at least 600x600).
-6. `carousel-1.png` to `carousel-7.png`, 1280x720. Content is fixed in `cover-carousel.md`. Upload the main cover first, then the carousel in number order.
+6. `description-1.png` to `description-7.png`, 1280x720. Content is fixed in `listing-images.md`. They go inside the description. The cover slot holds the main cover only.
 7. `custom-url.md`: slug, lowercase-hyphenated, 2-5 words.
 8. `summary.md`: the "You'll get" line under the buy button (one line, about 60 chars), plus "additional details" rows (Pages, Format, Size, Updated).
 9. `faq.md`, `refund-policy.md`, `license.md`, `receipt-message.md` (thank-you text with the first step), `launch-copy.md` (email + 3 social posts + 1 discount code idea), `upsell-ideas.md` (separate later products, never tiers).
-10. `gumroad-upload-checklist.md`: field-by-field, in the order of the Gumroad editor.
+10. `gumroad-upload-checklist.md`: field-by-field, in the order of the Gumroad editor. Claude follows it, and the user can too.
 
-## Description structure (cold traffic)
-1. **Headline**: the headline from `strategy/offer.md` (result + time or scope + "without" scene), 12-24 words.
-2. **Problem**: 2-3 sentences in the buyer's words. Specific situation, not "struggling".
-3. **What it is**: one sentence. Format + size: "A 64-page guide, a 9-tab spreadsheet and 12 printable worksheets."
-4. **What's inside**: deliverable list, each with what it does for the buyer. Use real page counts and file names.
-5. **How it works**: 3-4 steps from download to result.
-6. **Who it is for / not for**: 3 bullets each. "Not for" builds trust.
-7. **Preview proof**: point to the preview images. Quote one real line from the product.
-8. **About the author**: only facts the user gave. Skip it if there are none.
-9. **FAQ**: 4-6 real objections (format, device, refunds, level, updates), plus the objection answers in `offer.md`, section 7.
-10. **Guarantee and CTA**: refund terms stated plainly, then the button text.
+How the draft is made, filled, checked and published: `gumroad-publish.md`.
+
+## Description that fits the images
+
+Write the text around the seven images, so each picture shows what the lines next to it say. Keep this order:
+
+| Section | Text | Image |
+|---|---|---|
+| Opening (no heading) | The problem in the buyer's words, then what the kit does about it. 3 short paragraphs | 1, the problem, after the text |
+| What is inside | "One ZIP. One price. No upsell inside.", then the file list with real page counts and what each file does | 2, everything inside, above the list |
+| What you do in TIME | The timed steps as a numbered list, then "You finish with: ..." | 3, the steps, above the list |
+| See the spreadsheet at work | What the buyer pastes in and what verdict comes out. Say that the numbers are examples | 4, the spreadsheet, after the text |
+| Look inside | One line: these are real pages from the files | 5, real pages, after the text |
+| You also learn the whole platform | What the guide teaches, the date it was checked, and that the time covers the fix only | 6, the guide, after the text |
+| This is for you if | 3 bullets | 7, who it is for, above the list |
+| Please do not buy it if | 2-3 bullets | |
+| Questions | 4-7 real objections: level, time, AI tools, programs, updates, refund (`offer.md`, section 7) | |
+| Last line | Independence note, no promised results, invented example shops | |
+
+- Gumroad folds long descriptions behind "Read more". The opening and image 1 must sell on their own.
+- Text and picture must agree: same file names, counts, minutes and verdict words.
+- No spreadsheet or guide in the product? Drop that section and its image together, and say so to the user.
+- Until the images are uploaded, hold each place with a marker on its own line: `🟨🟨 **IMAGE 1** 🟨🟨 Delete this line and add description-1.png here`.
+- Gumroad takes HTML: `h3`, `p`, `strong`, `ul`/`ol` with `<li><p>`, `hr`, and `<figure><img src="..."></figure>`.
+- Skip "About the author" unless the user gave facts for it.
 
 Rules: no fabricated testimonials, sales numbers, ratings, credentials or "as seen in". No income, health or legal outcome promises. No countdown or fake scarcity. Every number must trace to the product or `research/`. Gumroad renders headings, bold, lists, images and embeds; keep paragraphs to 3 lines.
 

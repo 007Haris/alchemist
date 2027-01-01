@@ -1,36 +1,41 @@
-# Cover and carousel recipe: the fixed template
+# Main cover and description images: the fixed template
 
 Approved standard. Every digital product image follows this template exactly. Only the colours, the words and the topic graphics change. The thumbnail has its own recipe in `thumbnail-box.md`.
 
 Built in Canva from native shapes, text and real product pages. No AI generation, no limited credits, no download before the user says so.
 
-## Shared look
+There is no carousel. On Gumroad the main cover is the only image in the cover slot, and the seven other images sit inside the description, each beside the text it supports (`gumroad.md`).
 
+## One theme for everything
+
+- One Canva design per product holds all nine pages. Thumbnail, cover, description images and the product documents share one palette, one box and one set of fonts.
+- Take the colours from the thumbnail once it is approved. Do not pick new ones for the other pages.
+- In a set of products, the layout stays the same. Each product gets its own hue, box art and topic graphic.
 - 1280x720. Pale background in the product's hue, two soft white circles, a darker floor band, soft shadows.
 - Anton capitals for headlines, Montserrat for everything else. The headline is two parts: plain ink text, then the key phrase in an accent pill.
 - White rounded cards, green ticks, red crosses, a dark rounded strip near the bottom, and a small "Independent guide" line under it.
-- Use the same colours as the product's thumbnail and cover.
 
-## The eight slides
+## The nine pages
 
-| Slide | Content |
-|---|---|
-| 1 | Main cover: the thumbnail's 3D box on the right, and on the left a two-line headline, three ticked benefits and the dark strip |
-| 2 | The problem: four crossed cards, plus a panel with one big example number and two bars |
-| 3 | "Everything inside the kit": eight cards with file type, name and one fact |
-| 4 | The timed steps, a time bar drawn to scale, and what the buyer finishes with |
-| 5 | A spreadsheet window with example rows and verdict pills |
-| 6 | Three real product pages, tilted, each with a label |
-| 7 | The guide cover with a topic graphic filling the space under its title, eight topics it teaches, and the AI helper card |
-| 8 | The cover's box again, with "This kit is made for you if": three ticks and one cross |
+| Canva page | File | Content |
+|---|---|---|
+| 1 | `main-cover-image.png` | Main cover: the thumbnail's 3D box on the right, and on the left a two-line headline, three or four ticked benefits and the dark strip |
+| 2 | `description-1.png` | The problem: four crossed cards, plus a panel with one big example number and two bars |
+| 3 | `description-2.png` | "Everything inside the kit": eight cards with file type, name and one fact |
+| 4 | `description-3.png` | The timed steps, a time bar drawn to scale, and what the buyer finishes with |
+| 5 | `description-4.png` | A spreadsheet window with example rows and verdict pills |
+| 6 | `description-5.png` | Three real product pages, tilted, each with a label |
+| 7 | `description-6.png` | The guide cover with a topic graphic filling the space under its title, eight topics it teaches, and the AI helper card |
+| 8 | `description-7.png` | The cover's box again, with "This kit is made for you if": three ticks and one cross |
+| 9 | `thumbnail.png` | The 1200x1200 product box |
 
-Page 9 is the 1200x1200 thumbnail.
+Finish the product files first. Pages 3, 5, 6 and 7 show real contents, so a later change to the files means updating those pages too.
 
-## Fill the guide cover on slide 7
+## Fill the guide cover on page 7
 
-Never leave a large empty area on any slide. The plain guide cover has one under its title, so add a small graphic there that repeats the idea on the product's box: a verdict table, a search bar, a video player, a phone with script cards, a price label. Tilt it with the cover.
+Never leave a large empty area on any page. The plain guide cover has one under its title, so add a small graphic there that repeats the idea on the product's box: a verdict table, a search bar, a video player, a phone with script cards, a price label. Tilt it with the cover.
 
-Run this after the slide 7 code, with `P` set to that page and `F` to the font. `x` and `y` are in the cover's own 350x500 space.
+Run this after the page 7 code, with `P` set to that page and `F` to the font. `x` and `y` are in the cover's own 350x500 space.
 
 ```js
 const A=-5,r=A*Math.PI/180,co=Math.cos(r),si=Math.sin(r);
@@ -43,7 +48,7 @@ const T=(x,y,w,text,fs,color,o={})=>{const h=fs*1.2,[a,b]=g(x+w/2,y+h/2);ops.pus
 
 - Canva makes every shape at least 8 px high. Use `add_line` for dividers and strike-throughs.
 - Check the render: the graphic stays inside the coloured area, below the title, with nothing cut off.
-- The slide should match the real guide cover. Put the same graphic on the PDF cover, or tell the user that they differ.
+- The picture should match the real guide cover. Put the same graphic on the PDF cover, or tell the user that they differ.
 
 ## Truth rules
 
@@ -54,17 +59,20 @@ const T=(x,y,w,text,fs,color,o={})=>{const h=fs*1.2,[a,b]=g(x+w/2,y+h/2);ops.pus
 
 ## Method
 
-1. Get the thumbnail approved, then the cover. Only then build slides 2 to 8.
+1. Get the thumbnail approved, then the cover. Only then build pages 2 to 8.
 2. Add six blank 1280x720 pages and one duplicate of the cover. Commit, then read the page ids.
 3. Upload real page images of the product to Canva.
 4. Open a new transaction. Fill in `C`, `D`, `G` and `THUMBNAIL_PAGE_ID`, then run the code once with `page_index` set to the duplicated cover.
 5. Look at the rendered thumbnail of every page. Overlap warnings are normal; cut-off or colliding text is not.
 6. Commit in a separate call and share the link for review.
+7. To fix one page later, edit only that page in the same design, look at the render, commit, then export and replace only that file.
+
+If a transaction expires or an edit fails, start a new one and read the page ids again. Nothing is saved until the commit.
 
 ## Inputs
 
 - `C`: colours. `bg, fl` (floor), `sh` (shadow), `ink, ac` (accent), `at` (text on accent), `tk` (tick), `mu` (muted text), `soft` (table header), `bad` (crosses, big number), `alt, altT` (second step colour and its text; same as `ac, at` unless `ac` equals `ink`).
-- `G`: page ids of slides 2 to 7, then the duplicated cover.
+- `G`: page ids of pages 2 to 7, then the duplicated cover.
 - `D`: the words. `a` and `b` are the two headline parts; `strip` is the dark strip.
 
 ```js
@@ -80,7 +88,7 @@ const D={brand:'Platform',
 
 ## Code
 
-The slide 8 block removes the cover's left column by its exact positions. If the cover was laid out differently, change that filter.
+The page 8 block removes the cover's left column by its exact positions. If the cover was laid out differently, change that filter.
 
 ```js
 const ops=[],F='YACgEcYqQ-A,0',M=search_fonts('montserrat')?.fontRef||'YACgEZ1cb1Q,0';let P;
@@ -113,13 +121,7 @@ return ops;
 
 ## Download, after approval only
 
-1. Export the design as PNG at its own size. Page 1 is the cover, pages 2 to 8 the carousel, page 9 the thumbnail.
-2. Save them in the product's `gumroad/` folder:
-
-| Page | File |
-|---|---|
-| 1 | `main-cover-image.png` |
-| 2 to 8 | `carousel-1.png` to `carousel-7.png` |
-| 9 | `thumbnail.png` |
-
+1. Export the design as PNG at its own size.
+2. Save the nine files in the product's `gumroad/` folder with the names in "The nine pages".
 3. Check that there are nine files, that the sizes are 1280x720 and 1200x1200, and look at each one.
+4. Next step: `gumroad-publish.md`.

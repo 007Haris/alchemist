@@ -47,7 +47,7 @@ You need: Python 3.10+, Google Chrome or Chromium, and Java (for EPUBCheck). Lib
 
 `tests/run.sh` builds a full sample product, *Price It Right*, from the shipped templates. It produces a 6×9 PDF with a fillable worksheet, an EPUB, a 27-field letter planner, an XLSX pricing calculator, a 16:9 PPTX deck, a cover, a thumbnail, preview images, the listing files and the ZIP. It then confirms that the checkers reject bad input.
 
-Last run (2026-12-11, Fedora, Chrome, EPUBCheck 5.4.0): **24 passed, 0 failed**, including:
+Last run (2027-01-01, Fedora, Chrome, EPUBCheck 5.4.0): **24 passed, 0 failed**, including:
 
 - EPUBCheck: 0 errors, 0 warnings
 - The planner PDF has 27 named form fields
@@ -58,20 +58,20 @@ Run it yourself: `tests/run.sh` (add `--keep` to inspect the output in `/tmp`).
 
 ## Known limits
 
-- **Gumroad upload is manual.** The Gumroad connector can create a draft listing, but files, cover and previews are uploaded by hand following `gumroad/gumroad-upload-checklist.md`. Alchemist never publishes.
+- **Gumroad upload needs the Gumroad connector and your login.** Claude creates an unpublished draft through the connector. You log in to Gumroad in Claude's built-in browser, and Claude uploads the thumbnail, description images and buyer ZIP there. It publishes only after you have checked the draft and said to go ahead. Without the connector or a login, follow `gumroad/gumroad-upload-checklist.md` by hand.
 - **Market research needs web access.** Price bands and competitor checks come from WebSearch/WebFetch. Without web access, the brief marks those numbers as unverified.
 - **XLSX formulas** are limited to functions that work in Excel 2010+, LibreOffice and Google Sheets (no `XLOOKUP`, `LET`, `LAMBDA` or dynamic arrays). Values are only recalculated if LibreOffice is installed. Without it, `xlsx-check` checks structure but not results.
 - **Fillable fields** are text boxes and checkboxes. There are no dropdowns, signatures or calculated fields. Field appearance varies by PDF viewer.
 - **EPUB is reflowable only.** Planners and worksheets ship as PDF; fixed-layout EPUB is not supported.
 - **Print-on-demand** (KDP paperbacks with bleed and spine) is not covered. `--bleed-pages` only handles full-bleed covers inside a PDF.
-- **Images:** cover, preview slides and thumbnail are designed in your Canva (connector needed), always as one fixed set: a 3D box thumbnail, a main cover and seven carousel images. They are downloaded only after you approve them. The skill never uses images you have no rights to.
+- **Images:** cover, description images and thumbnail are designed in your Canva (connector needed), always as one fixed set: a 3D box thumbnail, a main cover and seven images that sit inside the description. They are downloaded only after you approve them. The skill never uses images you have no rights to.
 - Chrome must be able to start headless. To use a different binary, set `ALCHEMIST_CHROME`. To pass extra flags (for example `--no-sandbox` in containers), set `ALCHEMIST_CHROME_ARGS`.
 
 ## Layout
 
 ```
 SKILL.md            router: workflow stages, commands, rules
-references/         offer, research, strategy, pricing, writing, design, formats, gumroad, playbook, x-engine
+references/         offer, research, strategy, pricing, writing, design, formats, thumbnail-box, listing-images, gumroad, gumroad-publish, house-style, playbook, x-engine
 scripts/            alchemist.py (single CLI)
 design/             base.css, styles.json (8 style presets), epub.css
 templates/          book/, planner.html, cover.html, preview.html, xlsx_builder.py, pptx_builder.py

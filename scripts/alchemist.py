@@ -243,11 +243,11 @@ def _build_pdf(html_path, out, fillable):
 
 def paint_paper(pdf, html_text):
     """Chrome leaves page margins white; paint the style's --paper colour under every page."""
-    m = re.search(r"--paper:\s*#([0-9a-fA-F]{6})", html_text)
-    if not m or m.group(1).lower() == "ffffff":
+    found = re.findall(r"--paper:\s*#([0-9a-fA-F]{6})", html_text)  # last one wins, as in CSS
+    if not found or found[-1].lower() == "ffffff":
         return
     import pymupdf
-    rgb = tuple(int(m.group(1)[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    rgb = tuple(int(found[-1][i:i + 2], 16) / 255 for i in (0, 2, 4))
     d = pymupdf.open(pdf)
     for page in d:
         page.draw_rect(page.rect, color=None, fill=rgb, overlay=False)
@@ -909,7 +909,7 @@ def cmd_package(a):
         if ext in (".md", ".txt", ".html", ".csv", ".json", ".xml", ".svg") and SECRET.search(f.read_text(errors="ignore")):
             E(f"{f.name}: looks like it contains a secret key")
     g = root / "gumroad"
-    # older products used cover-image.png and preview-images/
+    # older products used cover-image.png, carousel-N.png and preview-images/
     cover = "cover-image" if list(g.glob("cover-image.*")) and not list(g.glob("main-cover-image.*")) else "main-cover-image"
     for need in (cover + ".png", "thumbnail.png", "product-title.md", "listing-description.md", "tags.md", "pricing.md",
                  "gumroad-upload-checklist.md"):
@@ -926,12 +926,10 @@ def cmd_package(a):
                     E(f"{p.name} must be square, is {w}x{h}")
                 if p.stat().st_size > 50 * 1024 * 1024:
                     E(f"{p.name} is over 50 MB")
-    slides = list(g.glob("carousel-*")) + list((g / "preview-images").glob("*"))
+    slides = [*g.glob("description-*"), *g.glob("carousel-*"), *(g / "preview-images").glob("*")]
     for p in slides:
         if COVER_BAD & set(p.name):
             E(f"preview filename has a character Gumroad rejects (# $ _ + & ; : %): {p.name}")
-    if len(slides) + 1 > 15:
-        E("more than 15 covers (Gumroad limit)")
     for p in list(root.rglob("*")):
         if p.is_file() and p.stat().st_size == 0:
             E(f"empty file: {p.relative_to(root)}")
