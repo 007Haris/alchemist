@@ -28,11 +28,11 @@ t "xlsx math"         $A xlsx-check "$P/product-files/pricing-calculator.xlsx" -
 t "xlsx floor rule"   $A xlsx-check "$P/product-files/pricing-calculator.xlsx" --set "Inputs!C5=9" --expect "Dashboard!C8=Below \$19 floor"
 t "pptx build"        $PY "$P/src/pptx_builder.py" "$P/product-files/pricing-workshop.pptx"
 t "pptx-check"        $A pptx-check "$P/product-files/pricing-workshop.pptx"
-t "cover 16:9"        $A png "$P/design/cover.html" -o "$P/gumroad/cover-image.png" --size 1280x720
+t "cover 16:9"        $A png "$P/design/cover.html" -o "$P/gumroad/main-cover-image.png" --size 1280x720
 t "thumbnail"         $A png "$P/design/cover.html" -o "$P/gumroad/thumbnail.png" --size 1200x1200
 t "previews"          $A previews "$P/product-files/price-it-right.pdf" -o "$P/product-files/price-it-right-previews" --pages 1,5,9
 sed 's#NAME-previews#price-it-right-previews#g' "$HERE/templates/preview.html" > "$P/design/preview.html"
-t "preview image"     $A png "$P/design/preview.html" -o "$P/gumroad/preview-images/01-inside.png" --size 1280x720
+t "preview image"     $A png "$P/design/preview.html" -o "$P/gumroad/carousel-1.png" --size 1280x720
 sed 's#page-009#page-099#' "$P/design/preview.html" > "$P/design/preview-bad.html"
 tf "png rejects missing image" $A png "$P/design/preview-bad.html" -o "$TMP/bad.png" --size 1280x720
 rm "$P/design/preview-bad.html"

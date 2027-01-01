@@ -909,11 +909,13 @@ def cmd_package(a):
         if ext in (".md", ".txt", ".html", ".csv", ".json", ".xml", ".svg") and SECRET.search(f.read_text(errors="ignore")):
             E(f"{f.name}: looks like it contains a secret key")
     g = root / "gumroad"
-    for need in ("cover-image.png", "thumbnail.png", "product-title.md", "listing-description.md", "tags.md", "pricing.md",
+    # older products used cover-image.png and preview-images/
+    cover = "cover-image" if list(g.glob("cover-image.*")) and not list(g.glob("main-cover-image.*")) else "main-cover-image"
+    for need in (cover + ".png", "thumbnail.png", "product-title.md", "listing-description.md", "tags.md", "pricing.md",
                  "gumroad-upload-checklist.md"):
         if not (g / need).exists() and not (g / need.replace(".png", ".jpg")).exists():
             E(f"gumroad/{need} missing")
-    for img, (mw, mh), square in (("cover-image", (1280, 720), False), ("thumbnail", (600, 600), True)):
+    for img, (mw, mh), square in ((cover, (1280, 720), False), ("thumbnail", (600, 600), True)):
         for ext in (".png", ".jpg"):
             p = g / (img + ext)
             if p.exists():
@@ -924,10 +926,11 @@ def cmd_package(a):
                     E(f"{p.name} must be square, is {w}x{h}")
                 if p.stat().st_size > 50 * 1024 * 1024:
                     E(f"{p.name} is over 50 MB")
-    for p in (g / "preview-images").glob("*") if (g / "preview-images").is_dir() else []:
+    slides = list(g.glob("carousel-*")) + list((g / "preview-images").glob("*"))
+    for p in slides:
         if COVER_BAD & set(p.name):
             E(f"preview filename has a character Gumroad rejects (# $ _ + & ; : %): {p.name}")
-    if (g / "preview-images").is_dir() and len(list((g / "preview-images").glob("*"))) + 1 > 15:
+    if len(slides) + 1 > 15:
         E("more than 15 covers (Gumroad limit)")
     for p in list(root.rglob("*")):
         if p.is_file() and p.stat().st_size == 0:
@@ -953,7 +956,7 @@ def cmd_package(a):
 
 def cmd_init(a):
     root = Path(a.root or PRODUCTION) / slug(a.name)
-    for d in ("research", "strategy", "content", "src", "product-files", "design", "gumroad/preview-images", "quality"):
+    for d in ("research", "strategy", "content", "src", "product-files", "design", "gumroad", "quality"):
         (root / d).mkdir(parents=True, exist_ok=True)
     print(root)
 

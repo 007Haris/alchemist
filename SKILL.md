@@ -18,7 +18,7 @@ Turn an idea into a finished product a stranger would gladly pay $27 for. Every 
 4. **Check, then claim.** Never report a file as done until its check command passed and you looked at its preview image.
 5. **Ask before anything public.** Publishing, Gumroad API writes, emails and social posts need the user's yes. Drafts in files are fine.
 6. **Legal.** Bundled fonts are OFL. Do not use copyrighted text, brand logos or images you have no right to. No PLR/MRR resale rights products, no medical, legal or financial promises (Gumroad prohibits some; see `references/gumroad.md`).
-7. **Product images are made in Canva only.** Cover, preview slides and thumbnail are designed in the user's Canva, never rendered by you (`$A png`, HTML, Python). This overrides every other image step in this skill. Make one design: cover plus preview slides (1280x720, cover is slide 1) and the thumbnail as its own 1200x1200 page. The thumbnail is always the 3D product box in `references/thumbnail-box.md`; read that file before designing one. Never use Canva AI or limited credits without asking. Use one calm, muted colour scheme across all of them, mockup screenshots included. Never export or download them: give the Canva links and let the user review and download. Download only after the user says to. `package` needs `gumroad/cover-image.png` and `thumbnail.png`: the user places them there.
+7. **Product images are made in Canva only.** Cover, preview slides and thumbnail are designed in the user's Canva, never rendered by you (`$A png`, HTML, Python). This overrides every other image step in this skill. Make one design: cover plus preview slides (1280x720, cover is slide 1) and the thumbnail as its own 1200x1200 page. The thumbnail is always the 3D product box in `references/thumbnail-box.md`; read that file before designing one. The cover and carousel always follow the fixed template in `references/cover-carousel.md`: only colours, words and topic graphics change. Never use Canva AI or limited credits without asking. Use one calm, muted colour scheme across all of them, mockup screenshots included. Give the Canva links for review first. Export and download only after the user says to, then save the files with the names in "Product images" below.
 
 ## When the user gives only a topic, idea or name
 
@@ -35,6 +35,18 @@ If demand is weak, say so on the card and suggest a sharper problem from the sam
 ## House style
 
 `references/house-style.md` holds the owner's rules for titles, one-platform products, planning, demos, images and publishing. Read it at intake for every product. It wins over the other references.
+
+## Product images
+
+Every product gets this full set, without the user having to ask for it. All of it is built in Canva as one design.
+
+| Image | Size | Recipe | File in `gumroad/` |
+|---|---|---|---|
+| Thumbnail | 1200x1200 | `references/thumbnail-box.md`: the upright 3D product box | `thumbnail.png` |
+| Main cover | 1280x720 | `references/cover-carousel.md`, slide 1: the same box beside the benefits | `main-cover-image.png` |
+| Carousel, 7 images | 1280x720 | `references/cover-carousel.md`, slides 2 to 8 | `carousel-1.png` to `carousel-7.png` |
+
+Order: thumbnail, approval, cover, approval, carousel, approval, download. Read both recipes before you design. Export steps are at the end of `references/cover-carousel.md`.
 
 ## Selling playbook
 
@@ -57,6 +69,7 @@ If the user asks for only one part (Etsy tags, a pin batch, an outreach message,
 | 6 | Build | `references/formats.md` | `product-files/*` (PDF, EPUB, XLSX, PPTX, ZIP contents) |
 | 7 | QA | `references/design.md` (visual QA loop) | `quality/qa-report.md` |
 | 8 | Listing | `references/gumroad.md`, `references/offer.md` sections 4-7, playbook phase 5 | everything in `gumroad/` |
+| 8b | Images | "Product images" above, `references/thumbnail-box.md`, `references/cover-carousel.md` | Canva design, then 9 PNGs in `gumroad/` once approved |
 | 9 | Package | `references/formats.md` | `deliverables/PRODUCT.zip` |
 | 10 | Promote (when asked) | `references/x-engine.md`, playbook phases 6-7 | `marketing/`: posts, pins, emails, calendar (drafts) |
 
@@ -71,7 +84,7 @@ Start: `$A init "Product Name"` creates `~/EscaNor/Alchemist-Production/product-
 | Tools ready? | `$A doctor` / `$A fonts` |
 | Ebook/workbook PDF (+EPUB) | `$A book book.json -o product-files --epub` |
 | One-off PDF (planner, checklist, cards) | `$A pdf page.html -o out.pdf [--fillable]` |
-| Cover, thumbnail, preview images | Canva only, no download (hard rule 7) |
+| Thumbnail, main cover, carousel | Canva only, download after approval (hard rule 7) |
 | Page previews + contact sheet | `$A previews FILE.pdf/.pptx [--pages 1,3-5]` |
 | PDF checks | `$A pdf-check FILE.pdf --size 6x9` |
 | EPUB check | `$A epub-check FILE.epub` |
@@ -104,7 +117,7 @@ Its scope was wrong: one kit for every ad platform. Keep only these build lesson
 - **Facts come from the files.** Take page counts, field counts and tab names from `pdfinfo`, `pdf-check` and the workbook itself. Never from planning notes. Notes said "2 pages"; the file had 7.
 - **Wide tables shrink the page.** A table that overflows makes Chrome scale the whole page down, so the cover looked tiny. Wrap or shorten it, then view the contact sheet.
 - **Fillable fields need visible boxes.** `fill.field` and `fill.check` links must be styled (`.field`, `.chk` classes in `design/base.css`) or the PDF shows plain text. Open a preview image to confirm.
-- **Create the Gumroad files the gate wants first.** `package` requires `cover-image.png`, `thumbnail.png`, `product-title.md`, `listing-description.md`, `tags.md`, `pricing.md`, `gumroad-upload-checklist.md`. Write the listing as one `listing.md` if you like, then split it into these.
+- **Create the Gumroad files the gate wants first.** `package` requires `main-cover-image.png`, `thumbnail.png`, `product-title.md`, `listing-description.md`, `tags.md`, `pricing.md`, `gumroad-upload-checklist.md`. Write the listing as one `listing.md` if you like, then split it into these.
 - **One buyer zip.** `package` builds a single zip with every product file.
 - **Preview images use real pages.** Render previews from the actual PDF/XLSX/PPTX pages. Do not invent features, stats or testimonials.
 - **Placeholders.** `[NEED: ...]` stays until the user answers. If the user says "sensible defaults", fill them, say which are defaults, and keep personal contact details out of public text.

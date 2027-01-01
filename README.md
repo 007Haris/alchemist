@@ -64,7 +64,7 @@ Run it yourself: `tests/run.sh` (add `--keep` to inspect the output in `/tmp`).
 - **Fillable fields** are text boxes and checkboxes. There are no dropdowns, signatures or calculated fields. Field appearance varies by PDF viewer.
 - **EPUB is reflowable only.** Planners and worksheets ship as PDF; fixed-layout EPUB is not supported.
 - **Print-on-demand** (KDP paperbacks with bleed and spine) is not covered. `--bleed-pages` only handles full-bleed covers inside a PDF.
-- **Images:** cover, preview slides and thumbnail are designed in your Canva (connector needed), and you download them yourself. The skill never uses images you have no rights to.
+- **Images:** cover, preview slides and thumbnail are designed in your Canva (connector needed), always as one fixed set: a 3D box thumbnail, a main cover and seven carousel images. They are downloaded only after you approve them. The skill never uses images you have no rights to.
 - Chrome must be able to start headless. To use a different binary, set `ALCHEMIST_CHROME`. To pass extra flags (for example `--no-sandbox` in containers), set `ALCHEMIST_CHROME_ARGS`.
 
 ## Layout

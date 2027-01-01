@@ -38,10 +38,10 @@ Shapes that differ from each other (invented examples):
 - Work a platform's logo into the scene. Never paste it in a corner.
 - Never use Canva AI generation or any limited credits without asking first. Build with native shapes and text.
 - If the wanted look is unclear, ask for reference images before designing. Get the thumbnail approved first, then the cover, then the carousel.
-- 8 carousel slides (cover is slide 1) plus the thumbnail, which is the image people see first.
+- Cover and carousel: always follow `cover-carousel.md` (approved fixed template, with code). 8 slides (cover is slide 1) plus the thumbnail, which is the image people see first.
 - Product files use the same colour scheme as the images.
 - No invented ratings, sales counts or "bestseller" badges.
-- After the user approves and asks for the download, save PNGs to the product's `gumroad/` folder: `cover-image.png`, `preview-images/01.png` onward, `thumbnail.png`.
+- After the user approves and asks for the download, save PNGs to the product's own `gumroad/` folder, named `thumbnail.png`, `main-cover-image.png` and `carousel-1.png` to `carousel-7.png`.
 
 ## Before the user publishes
 

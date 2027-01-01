@@ -33,8 +33,8 @@ Resold PLR/MRR content or resold templates, fonts or presets; physical products;
 2. `listing-description.md`: the page. Structure below.
 3. `tags.md`: 5-10 tags, lowercase, buyer words. One category suggestion.
 4. `pricing.md`: from `references/pricing.md`.
-5. `cover-image.png` 1280x720 (or 1600x900), `thumbnail.png` 600x600 (render at 1200x1200).
-6. `preview-images/`: 4-8 images, same shape as the cover: inside spreads, a worksheet, the table of contents, the spreadsheet in use.
+5. `main-cover-image.png` 1280x720, `thumbnail.png` 1200x1200 (Gumroad needs at least 600x600).
+6. `carousel-1.png` to `carousel-7.png`, 1280x720. Content is fixed in `cover-carousel.md`. Upload the main cover first, then the carousel in number order.
 7. `custom-url.md`: slug, lowercase-hyphenated, 2-5 words.
 8. `summary.md`: the "You'll get" line under the buy button (one line, about 60 chars), plus "additional details" rows (Pages, Format, Size, Updated).
 9. `faq.md`, `refund-policy.md`, `license.md`, `receipt-message.md` (thank-you text with the first step), `launch-copy.md` (email + 3 social posts + 1 discount code idea), `upsell-ideas.md` (separate later products, never tiers).
