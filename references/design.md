@@ -1,5 +1,7 @@
 # Design system
 
+Product documents take their look from the frontend-slides skill (`companion-skills.md`, `house-style.md`). Load it first. The presets below are for when it is not installed or the user wants another style.
+
 Design is decided once per product, then applied everywhere: PDF, EPUB, spreadsheet, slides, cover, previews.
 
 ## Pick a preset (design/styles.json)

@@ -27,6 +27,8 @@ The reader paid. Every page should save them time or move them toward the result
 Never invent: statistics, studies, quotes, testimonials, case studies presented as real, credentials, sales numbers, legal or medical facts. Either cite a source opened during research (with URL in research/sources.md), use the user's own data, or label it clearly: "Example:", "Illustrative numbers". Regulated topics (health, money, law) carry a plain disclaimer and stay educational.
 
 ## Process
+Load the merlin skill before the first draft (`companion-skills.md`).
+
 1. Write from the approved outline, one chapter per pass. Long products: draft chapters in parallel subagents (model: sonnet) given the brief, the outline, this file and a sample chapter for voice, then edit them together for one voice.
 2. Edit pass: cut 10-20%. Remove anything that repeats the heading or the previous section.
 3. Fact pass: every number and claim traced or labelled.

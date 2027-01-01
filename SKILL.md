@@ -20,6 +20,15 @@ Turn an idea into a finished product a stranger would gladly pay $27 for. Every 
 6. **Legal.** Bundled fonts are OFL. Do not use copyrighted text, brand logos or images you have no right to. No PLR/MRR resale rights products, no medical, legal or financial promises (Gumroad prohibits some; see `references/gumroad.md`).
 7. **Product images are made in Canva only.** Main cover, description images and thumbnail are designed in the user's Canva, never rendered by you (`$A png`, HTML, Python). This overrides every other image step in this skill. Make one design per product: the main cover, seven description images (all 1280x720) and the thumbnail as its own 1200x1200 page. There is no carousel. The thumbnail is always the 3D product box in `references/thumbnail-box.md`; read that file before designing one. The cover and description images always follow the fixed template in `references/listing-images.md`: only colours, words and topic graphics change. Never use Canva AI or limited credits without asking. Use one calm, muted colour scheme across all of them, mockup screenshots included. Give the Canva links for review first. Export and download only after the user says to, then save the files with the names in "Product images" below.
 
+## Skills to load yourself
+
+Load these with the Skill tool when their step comes up, without being asked. Rules, name lookup and what to do when one is missing: `references/companion-skills.md`. Read it at intake.
+
+- **`merlin`** before writing any buyer-facing text: titles, offer, guides, templates, image words, listing, launch posts, emails.
+- **`frontend-slides`** before designing any product document: guide, playbook, checklist, worksheet, demo.
+- **`caveman`** and **`ponytail`** at the start of the session, for chat replies only. Never in product text.
+- **`sentinel`** before any Git push.
+
 ## When the user gives only a topic, idea or name
 
 Do not ask them to choose the name, headline, description, format or price. You decide.
@@ -58,23 +67,23 @@ If the user asks for only one part (Etsy tags, a pin batch, an outreach message,
 
 ## Workflow (stage gates in order; skip a stage only if the user already supplied its output)
 
-| # | Stage | Read | Output in the product folder |
+| # | Stage | Load and read | Output in the product folder |
 |---|-------|------|------------------------------|
-| 0 | Intake | this file, `references/house-style.md`, `references/offer.md`, `references/playbook.md` | `strategy/intake.md`: idea, buyer, format wishes, deadline |
+| 0 | Intake | **caveman, ponytail**; this file, `references/companion-skills.md`, `references/house-style.md`, `references/offer.md`, `references/playbook.md` | `strategy/intake.md`: idea, buyer, format wishes, deadline |
 | 1 | Research | `references/research.md`, playbook phases 1-2 | `research/market-research.md`, `research/opportunity-score.md` |
-| 2 | Offer and strategy | `references/offer.md`, `references/strategy.md` | `strategy/offer.md`, `strategy/product-brief.md`, `strategy/content-outline.md` |
+| 2 | Offer and strategy | **merlin**; `references/offer.md`, `references/strategy.md` | `strategy/offer.md`, `strategy/product-brief.md`, `strategy/content-outline.md` |
 | 3 | Pricing | `references/pricing.md` | `gumroad/pricing.md` (one price, launch discount) |
-| 4 | Writing | `references/writing.md` | `content/*.html` fragments, `src/build_*.py` builders |
-| 5 | Design | `references/design.md` | style choice, `design/cover.html`, worksheet layouts |
+| 4 | Writing | **merlin**; `references/writing.md` | `content/*.html` fragments, `src/build_*.py` builders |
+| 5 | Design | **frontend-slides**; `references/design.md` | style choice, `design/cover.html`, worksheet layouts |
 | 6 | Build | `references/formats.md` | `product-files/*` (PDF, EPUB, XLSX, PPTX, ZIP contents) |
 | 7 | QA | `references/design.md` (visual QA loop) | `quality/qa-report.md` |
-| 8 | Listing | `references/gumroad.md`, `references/offer.md` sections 4-7, playbook phase 5 | everything in `gumroad/` |
+| 8 | Listing | **merlin**; `references/gumroad.md`, `references/offer.md` sections 4-7, playbook phase 5 | everything in `gumroad/` |
 | 8b | Images | "Product images" above, `references/thumbnail-box.md`, `references/listing-images.md` | Canva design, then 9 PNGs in `gumroad/` once approved |
 | 9 | Package | `references/formats.md` | `deliverables/PRODUCT.zip` |
 | 10 | Gumroad draft and uploads | `references/gumroad-publish.md` sections 1-4 | unpublished draft with cover, thumbnail, description images, refund policy and ZIP |
 | 11 | Verify, then the user's go-ahead | `references/gumroad-publish.md` section 5 | check results and draft links for the user |
 | 12 | Publish | `references/gumroad-publish.md` section 6 | live links, public pages checked |
-| 13 | Promote (when asked) | `references/x-engine.md`, playbook phases 6-7 | `marketing/`: posts, pins, emails, calendar (drafts) |
+| 13 | Promote (when asked) | **merlin**; `references/x-engine.md`, playbook phases 6-7 | `marketing/`: posts, pins, emails, calendar (drafts) |
 
 Start: `$A init "Product Name"` creates `~/EscaNor/Alchemist-Production/product-name/` (override with `--root` or `ALCHEMIST_OUT`).
 
@@ -128,4 +137,4 @@ Its scope was wrong: one kit for every ad platform. Keep only these build lesson
 
 ## Final report to the user
 
-List: product folder path, each deliverable with page count/size, check results (pass/fail lines from the commands, verbatim), the price, what you could not verify, and the Gumroad links (draft, or live after publishing). If a step could not be done with the connector or browser, name the exact manual steps left (`gumroad/gumroad-upload-checklist.md`). Never publish without a yes.
+List: product folder path, the skills you loaded and for what, each deliverable with page count/size, check results (pass/fail lines from the commands, verbatim), the price, what you could not verify, and the Gumroad links (draft, or live after publishing). If a step could not be done with the connector or browser, name the exact manual steps left (`gumroad/gumroad-upload-checklist.md`). Never publish without a yes.

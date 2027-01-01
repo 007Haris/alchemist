@@ -35,7 +35,7 @@ Shapes that differ from each other (invented examples):
 
 ## Documents
 
-- Always use the frontend-slides skill for the look of every product document (guide, playbook, checklist, worksheet, brief). Load it before building. Plain print styles alone were rejected as too simple.
+- Always use the frontend-slides skill for the look of every product document (guide, playbook, checklist, worksheet, brief). Load it yourself before building (`companion-skills.md`). Plain print styles alone were rejected as too simple.
 - Approved look: its "Creative Mode" theme, translated to portrait pages. Heavy Archivo Black headings, a solid colour header block with an offset shadow, thick dark outlines, small mono labels, cream paper.
 - It must read as a digital product, not as slides: portrait pages, real reading text, tables, checkboxes and fillable fields. Never print the theme name.
 - Each product keeps its own palette, the same one as its images. The guide cover carries the topic graphic from the product box.

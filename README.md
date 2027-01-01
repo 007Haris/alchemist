@@ -19,6 +19,17 @@ cd ~/EscaNor/alchemist
 
 You need: Python 3.10+, Google Chrome or Chromium, and Java (for EPUBCheck). LibreOffice is optional; it is only used to recalculate and render XLSX/PPTX previews. Fonts are bundled (`assets/fonts`, 23 open-licence families), so you don't need to install any system fonts. To use the skill, start a new Claude Code session. It loads on requests like the ones below, or you can call it with `/alchemist`.
 
+## Works with these skills
+
+Alchemist loads them by itself at the right step. They are optional and installed separately. If one is missing, it says so and uses its own rules.
+
+| Skill | Used for |
+|---|---|
+| [merlin](https://github.com/007Haris/merlin) | all buyer-facing writing |
+| [frontend-slides](https://github.com/zarazhangrui/frontend-slides) | the look of guides, playbooks, checklists and other documents |
+| [caveman](https://github.com/JuliusBrussee/caveman), [ponytail](https://github.com/DietrichGebert/ponytail) | short chat replies and no extra work |
+| [sentinel](https://github.com/007Haris/sentinel) | secret scan before a Git push |
+
 ## Example requests
 
 - "Make a digital product about meal prepping for shift workers and get it ready for Gumroad."
@@ -71,7 +82,7 @@ Run it yourself: `tests/run.sh` (add `--keep` to inspect the output in `/tmp`).
 
 ```
 SKILL.md            router: workflow stages, commands, rules
-references/         offer, research, strategy, pricing, writing, design, formats, thumbnail-box, listing-images, gumroad, gumroad-publish, house-style, playbook, x-engine
+references/         offer, research, strategy, pricing, writing, design, formats, thumbnail-box, listing-images, gumroad, gumroad-publish, house-style, companion-skills, playbook, x-engine
 scripts/            alchemist.py (single CLI)
 design/             base.css, styles.json (8 style presets), epub.css
 templates/          book/, planner.html, cover.html, preview.html, xlsx_builder.py, pptx_builder.py
