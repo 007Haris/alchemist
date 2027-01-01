@@ -48,11 +48,13 @@ Shapes that differ from each other (invented examples):
 - Work a platform's logo into the scene. Never paste it in a corner.
 - Never use Canva AI generation or any limited credits without asking first. Build with native shapes and text.
 - If the wanted look is unclear, ask for reference images before designing. Get the thumbnail approved first, then the cover, then the description images.
-- Main cover and the seven description images: always follow `listing-images.md` (approved fixed template, with code). There is no carousel.
+- Main cover and description images: always follow `listing-images.md` (approved template). Copy the last finished Canva design and change the words, colours and topic graphics. Never redraw it, never start a second project for one product, and never touch the original. There is no carousel.
+- Seven description images is the standard, not a rule. Leave out what does not fit the product, and add one or two when it needs them.
+- Everything stays editable. Send the edit link, not the view link, so the user can fix things and point out mistakes.
 - Product files use the same colour scheme as the images.
 - No invented ratings, sales counts or "bestseller" badges.
-- After the user approves and asks for the download, save PNGs to the product's own `gumroad/` folder, named `thumbnail.png`, `main-cover-image.png` and `description-1.png` to `description-7.png`.
-- On the Gumroad page, only the main cover goes in the cover slot. The seven others go inside the description, each beside the text it supports (`gumroad.md`).
+- After the user approves and asks for the download, save PNGs to the product's own `gumroad/` folder, named `thumbnail.png`, `main-cover-image.png` and `description-1.png`, `description-2.png` and so on.
+- On the Gumroad page, only the main cover goes in the cover slot. The others go inside the description, each beside the text it supports (`gumroad.md`).
 
 ## Before publishing
 

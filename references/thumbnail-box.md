@@ -24,8 +24,11 @@ Any figures or bars in the picture are illustrations: no invented results, ratin
 | First 5 seconds of a video ad | Player with tiles 1-5 lit, progress bar, Skip button crossed out |
 | Video ads plus scripts | Phone with a playing video beside numbered script cards |
 | Marketplace profit | Cardboard parcel with tape and a shipping label splitting each sale |
+| Suspended business profile | Profile card with a map pin, a SUSPENDED tag, and name, address and documents marked as matching |
 
 ## Canva code (1200x1200 page, `edit-design-v2`)
+
+Is there a finished design? Copy it and edit its thumbnail page (`listing-images.md`, "Method: copy a finished design and edit it"). Use this code for the new topic picture, or for the whole box when there is nothing to copy.
 
 Set `P` to the page id and the colours, then add the title and the picture with `S` and `T`. Coordinates are on the front face: x 0-700, y 0-900. Title goes in y 15-545, picture in y 555-870. Keep x above 640 and y above 800 clear for the logo.
 

@@ -18,7 +18,7 @@ Turn an idea into a finished product a stranger would gladly pay $27 for. Every 
 4. **Check, then claim.** Never report a file as done until its check command passed and you looked at its preview image.
 5. **Ask before anything public.** Publishing, emails and social posts need the user's yes. An unpublished Gumroad draft, and uploading its images and ZIP, is a normal part of the workflow. Publish only after the user has checked the draft and clearly said to.
 6. **Legal.** Bundled fonts are OFL. Do not use copyrighted text, brand logos or images you have no right to. No PLR/MRR resale rights products, no medical, legal or financial promises (Gumroad prohibits some; see `references/gumroad.md`).
-7. **Product images are made in Canva only.** Main cover, description images and thumbnail are designed in the user's Canva, never rendered by you (`$A png`, HTML, Python). This overrides every other image step in this skill. Make one design per product: the main cover, seven description images (all 1280x720) and the thumbnail as its own 1200x1200 page. There is no carousel. The thumbnail is always the 3D product box in `references/thumbnail-box.md`; read that file before designing one. The cover and description images always follow the fixed template in `references/listing-images.md`: only colours, words and topic graphics change. Never use Canva AI or limited credits without asking. Use one calm, muted colour scheme across all of them, mockup screenshots included. Give the Canva links for review first. Export and download only after the user says to, then save the files with the names in "Product images" below.
+7. **Product images are made in Canva only.** Main cover, description images and thumbnail are designed in the user's Canva, never rendered by you (`$A png`, HTML, Python). This overrides every other image step in this skill. Make one design per product: the main cover, the description images (all 1280x720; seven is the standard set, not a quota) and the thumbnail as its own 1200x1200 page. Copy the last finished design once and edit that copy; do not redraw it and do not start a second project. Send the edit link, so the user can change anything. There is no carousel. The thumbnail is always the 3D product box in `references/thumbnail-box.md`; read that file before designing one. The cover and description images always follow the fixed template in `references/listing-images.md`: only colours, words and topic graphics change. Never use Canva AI or limited credits without asking. Use one calm, muted colour scheme across all of them, mockup screenshots included. Give the Canva links for review first. Export and download only after the user says to, then save the files with the names in "Product images" below.
 
 ## Skills to load yourself
 
@@ -47,15 +47,15 @@ If demand is weak, say so on the card and suggest a sharper problem from the sam
 
 ## Product images
 
-Every product gets this full set, without the user having to ask for it. All of it is built in Canva as one design.
+Every product gets images without the user having to ask. All of them live in one Canva design, made by copying the last finished one. The thumbnail and main cover are always made. Use the description images that fit the product: leave out what does not apply, replace it, or add one or two (`references/listing-images.md`, "Choose the images").
 
 | Image | Size | Recipe | File in `gumroad/` |
 |---|---|---|---|
 | Thumbnail | 1200x1200 | `references/thumbnail-box.md`: the upright 3D product box | `thumbnail.png` |
 | Main cover | 1280x720 | `references/listing-images.md`, page 1: the same box beside the benefits. The only image in the cover slot | `main-cover-image.png` |
-| Description images, 7 | 1280x720 | `references/listing-images.md`, pages 2 to 8. They sit inside the description, each beside its text | `description-1.png` to `description-7.png` |
+| Description images, usually 7 | 1280x720 | `references/listing-images.md`, pages 2 to 8. They sit inside the description, each beside its text | `description-1.png`, `description-2.png` and so on |
 
-Order: final product files, thumbnail, approval, cover, approval, description images, approval, download. Read both recipes before you design. Write the description around the seven images (`references/gumroad.md`).
+Order: final product files, thumbnail, approval, cover, approval, description images, approval, download. Read both recipes before you design. Write the description around the chosen images (`references/gumroad.md`).
 
 ## Selling playbook
 
@@ -78,7 +78,7 @@ If the user asks for only one part (Etsy tags, a pin batch, an outreach message,
 | 6 | Build | `references/formats.md` | `product-files/*` (PDF, EPUB, XLSX, PPTX, ZIP contents) |
 | 7 | QA | `references/design.md` (visual QA loop) | `quality/qa-report.md` |
 | 8 | Listing | **merlin**; `references/gumroad.md`, `references/offer.md` sections 4-7, playbook phase 5 | everything in `gumroad/` |
-| 8b | Images | "Product images" above, `references/thumbnail-box.md`, `references/listing-images.md` | Canva design, then 9 PNGs in `gumroad/` once approved |
+| 8b | Images | "Product images" above, `references/thumbnail-box.md`, `references/listing-images.md` | Canva design, then the PNGs in `gumroad/` once approved |
 | 9 | Package | `references/formats.md` | `deliverables/PRODUCT.zip` |
 | 10 | Gumroad draft and uploads | `references/gumroad-publish.md` sections 1-4 | unpublished draft with cover, thumbnail, description images, refund policy and ZIP |
 | 11 | Verify, then the user's go-ahead | `references/gumroad-publish.md` section 5 | check results and draft links for the user |

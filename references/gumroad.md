@@ -34,7 +34,7 @@ Resold PLR/MRR content or resold templates, fonts or presets; physical products;
 3. `tags.md`: 5-10 tags, lowercase, buyer words. One category suggestion.
 4. `pricing.md`: from `references/pricing.md`.
 5. `main-cover-image.png` 1280x720, `thumbnail.png` 1200x1200 (Gumroad needs at least 600x600).
-6. `description-1.png` to `description-7.png`, 1280x720. Content is fixed in `listing-images.md`. They go inside the description. The cover slot holds the main cover only.
+6. `description-1.png`, `description-2.png` and so on, 1280x720. The standard set of seven and how to change it are in `listing-images.md`. They go inside the description. The cover slot holds the main cover only.
 7. `custom-url.md`: slug, lowercase-hyphenated, 2-5 words.
 8. `summary.md`: the "You'll get" line under the buy button (one line, about 60 chars), plus "additional details" rows (Pages, Format, Size, Updated).
 9. `faq.md`, `refund-policy.md`, `license.md`, `receipt-message.md` (thank-you text with the first step), `launch-copy.md` (email + 3 social posts + 1 discount code idea), `upsell-ideas.md` (separate later products, never tiers).
@@ -44,7 +44,7 @@ How the draft is made, filled, checked and published: `gumroad-publish.md`.
 
 ## Description that fits the images
 
-Write the text around the seven images, so each picture shows what the lines next to it say. Keep this order:
+Write the text around the chosen images, so each picture shows what the lines next to it say. This is the order for the standard seven:
 
 | Section | Text | Image |
 |---|---|---|
@@ -61,7 +61,7 @@ Write the text around the seven images, so each picture shows what the lines nex
 
 - Gumroad folds long descriptions behind "Read more". The opening and image 1 must sell on their own.
 - Text and picture must agree: same file names, counts, minutes and verdict words.
-- No spreadsheet or guide in the product? Drop that section and its image together, and say so to the user.
+- No spreadsheet or guide in the product? Drop that section and its image together, and say so to the user. An added image gets its own section where it helps the buyer decide. Renumber the images after any change.
 - Until the images are uploaded, hold each place with a marker on its own line: `🟨🟨 **IMAGE 1** 🟨🟨 Delete this line and add description-1.png here`.
 - Gumroad takes HTML: `h3`, `p`, `strong`, `ul`/`ol` with `<li><p>`, `hr`, and `<figure><img src="..."></figure>`.
 - Skip "About the author" unless the user gave facts for it.

@@ -1,21 +1,31 @@
 # Main cover and description images: the fixed template
 
-Approved standard. Every digital product image follows this template exactly. Only the colours, the words and the topic graphics change. The thumbnail has its own recipe in `thumbnail-box.md`.
+Approved standard. Every digital product image keeps this look. Copy the last finished design, then change only the colours, the words and the topic graphics. Which images a product needs is decided per product ("Choose the images"). The thumbnail has its own recipe in `thumbnail-box.md`.
 
 Built in Canva from native shapes, text and real product pages. No AI generation, no limited credits, no download before the user says so.
 
-There is no carousel. On Gumroad the main cover is the only image in the cover slot, and the seven other images sit inside the description, each beside the text it supports (`gumroad.md`).
+There is no carousel. On Gumroad the main cover is the only image in the cover slot, and the other images sit inside the description, each beside the text it supports (`gumroad.md`).
 
 ## One theme for everything
 
-- One Canva design per product holds all nine pages. Thumbnail, cover, description images and the product documents share one palette, one box and one set of fonts.
+- One Canva design per product holds every page, extra images included. Thumbnail, cover, description images and the product documents share one palette, one box and one set of fonts.
 - Take the colours from the thumbnail once it is approved. Do not pick new ones for the other pages.
 - In a set of products, the layout stays the same. Each product gets its own hue, box art and topic graphic.
 - 1280x720. Pale background in the product's hue, two soft white circles, a darker floor band, soft shadows.
 - Anton capitals for headlines, Montserrat for everything else. The headline is two parts: plain ink text, then the key phrase in an accent pill.
 - White rounded cards, green ticks, red crosses, a dark rounded strip near the bottom, and a small "Independent guide" line under it.
 
-## The nine pages
+## Choose the images
+
+The thumbnail and the main cover are always made. The seven description images below are the standard set, not a quota. Before designing, check each one against the product:
+
+- **Leave out** an image that does not apply. No spreadsheet means no spreadsheet image. Never invent content to fill a page.
+- **Replace** it when the product needs something else there, such as a before and after, a sample template or a filled-in example.
+- **Add** one or two when the product needs them. Put them in the same Canva design, in the same style.
+- Number the files in the order they appear in the description, with no gaps: `description-1.png`, `description-2.png` and so on.
+- Tell the user in one line what you left out, replaced or added, and why. Then keep the description in step: every image has its section, and a dropped image takes its section with it.
+
+## The standard pages
 
 | Canva page | File | Content |
 |---|---|---|
@@ -29,7 +39,7 @@ There is no carousel. On Gumroad the main cover is the only image in the cover s
 | 8 | `description-7.png` | The cover's box again, with "This kit is made for you if": three ticks and one cross |
 | 9 | `thumbnail.png` | The 1200x1200 product box |
 
-Finish the product files first. Pages 3, 5, 6 and 7 show real contents, so a later change to the files means updating those pages too.
+Finish the product files first. Pages 3, 5, 6 and 7 show real contents, so a later change to the files means updating those pages too. With a different set, the page and file numbers shift; the thumbnail stays the last page.
 
 ## Fill the guide cover on page 7
 
@@ -57,7 +67,31 @@ const T=(x,y,w,text,fs,color,o={})=>{const h=fs*1.2,[a,b]=g(x+w/2,y+h/2);ops.pus
 - Call the time a planning estimate unless someone has timed it.
 - No ratings, sales counts or badges that are not real.
 
-## Method
+## Method: copy a finished design and edit it
+
+This is the default. It is faster than drawing, keeps the theme the same, and leaves the user one file to check.
+
+1. Find the newest approved design that uses this template. Copy it once with `copy-design`. Never edit the original, and never start a second project for the same product. Every later change goes into this one copy.
+2. Rename the copy after the new product.
+3. Edit the thumbnail page first. Send the link and wait for approval.
+4. Upload real page images of the new product to Canva.
+5. Open one transaction. Read the element ids of each page: run code that throws the output of `describe_page()` as an error. Nothing changes and the answer stays short.
+6. Match ids to meaning. Elements keep the order in which the code below creates them, so a list of new words and colours in that order lines up with the ids. Stop if the counts differ.
+7. Add a temporary blank page and send all edits in one call with `page_index` on that page. The reply describes only the blank page, which saves a lot of tokens.
+   - Words: `replace_text`, then `format_text`. Colours: `recolor`. Product pages: `update_fill`. Pills: `resize`, then `move`.
+   - Remove the old topic graphic and logo from the box, then add the new ones. Box art on the cover and the last description image must match the approved thumbnail.
+   - `move` on a tilted element sets the top left of its tilted outline. For a box `w` by `h` tilted by `a`, subtract `(w*cos a + h*sin a - w)/2` from left and `(w*sin a + h*cos a - h)/2` from top (`a` positive).
+8. Look at every page with `read-design`, field `thumbnails` and the transaction id. Zoom in on the box. Search for words, colours and logos left over from the old product.
+9. Remove the blank page and commit in a separate call.
+10. Send the **edit** link (`edit_url`), never the view link. The user must be able to change everything, so use native shapes and text only. Product page pictures can be swapped, not edited.
+
+The connector cannot delete a design. If an extra copy exists by mistake, rename it "DELETE ME" and ask the user to delete it.
+
+If a transaction expires or an edit fails, start a new one and read the page ids again. Nothing is saved until the commit.
+
+## Method: build from nothing
+
+Only when there is no finished design to copy, or for a new page type.
 
 1. Get the thumbnail approved, then the cover. Only then build pages 2 to 8.
 2. Add six blank 1280x720 pages and one duplicate of the cover. Commit, then read the page ids.
@@ -66,8 +100,6 @@ const T=(x,y,w,text,fs,color,o={})=>{const h=fs*1.2,[a,b]=g(x+w/2,y+h/2);ops.pus
 5. Look at the rendered thumbnail of every page. Overlap warnings are normal; cut-off or colliding text is not.
 6. Commit in a separate call and share the link for review.
 7. To fix one page later, edit only that page in the same design, look at the render, commit, then export and replace only that file.
-
-If a transaction expires or an edit fails, start a new one and read the page ids again. Nothing is saved until the commit.
 
 ## Inputs
 
@@ -122,6 +154,6 @@ return ops;
 ## Download, after approval only
 
 1. Export the design as PNG at its own size.
-2. Save the nine files in the product's `gumroad/` folder with the names in "The nine pages".
-3. Check that there are nine files, that the sizes are 1280x720 and 1200x1200, and look at each one.
+2. Save every file in the product's `gumroad/` folder with the names in "The standard pages".
+3. Check that the number of files matches the design, that the sizes are 1280x720 and 1200x1200, and look at each one.
 4. Next step: `gumroad-publish.md`.
